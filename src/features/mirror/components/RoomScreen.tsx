@@ -69,11 +69,26 @@ export function RoomScreen({ code, shareUrl, initialView }: { code: string; shar
     [code, load],
   );
 
+  const leaveOwner = useCallback(() => {
+    saveOwnerToken(code, null);
+    setView(null);
+    setChecked(false);
+    void fetchRoom(code, null)
+      .then(
+        (next) => {
+          setView(next);
+          setError(null);
+        },
+        (e: unknown) => setError(errorMessage(e)),
+      )
+      .finally(() => setChecked(true));
+  }, [code]);
+
   const ownerPending = token !== null && !view?.isOwner && !checked;
 
   let body;
   if (view && !ownerPending) {
-    if (view.isOwner && token) body = <ReportDashboard view={view} ownerToken={token} shareUrl={shareUrl} onRefresh={load} />;
+    if (view.isOwner && token) body = <ReportDashboard view={view} ownerToken={token} shareUrl={shareUrl} onRefresh={load} onLeaveOwner={leaveOwner} />;
     else if (view.hasVoted) body = <VotedScreen view={view} reveal={justVoted ?? readReveal(code)} fresh={justVoted !== null} shareUrl={shareUrl} />;
     else body = <VoteFlow view={view} onVoted={onVoted} onAlreadyVoted={load} />;
   } else if (error) {

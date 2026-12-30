@@ -1,4 +1,5 @@
 /** 방 주인 토큰과 내가 낸 답을 이 브라우저에 보관한다. 저장이 막힌 웹뷰에서는 화면이 떠 있는 동안만 기억한다. */
+import { QUESTION_COUNT } from "./questions";
 import type { Reveal } from "./types";
 
 const memory = new Map<string, string>();
@@ -38,7 +39,7 @@ export const saveReveal = (code: string, reveal: Reveal) => write(revealKey(code
 export function readReveal(code: string): Reveal | null {
   try {
     const parsed = JSON.parse(read(revealKey(code)) ?? "null") as Reveal | null;
-    return parsed && Array.isArray(parsed.diffs) && parsed.diffs.length === 7 ? parsed : null;
+    return parsed && Array.isArray(parsed.diffs) && parsed.diffs.length === QUESTION_COUNT ? parsed : null;
   } catch {
     return null;
   }

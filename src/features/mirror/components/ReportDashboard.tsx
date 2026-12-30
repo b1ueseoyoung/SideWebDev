@@ -1,6 +1,6 @@
 "use client";
 
-import { Eye, EyeOff, RefreshCw } from "lucide-react";
+import { ChevronDown, Eye, EyeOff, RefreshCw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { track } from "@/shared/analytics";
 import { Footer } from "@/shared/components/Footer";
@@ -24,11 +24,13 @@ export function ReportDashboard({
   ownerToken,
   shareUrl,
   onRefresh,
+  onLeaveOwner,
 }: {
   view: RoomView;
   ownerToken: string;
   shareUrl: string;
   onRefresh: () => Promise<void>;
+  onLeaveOwner: () => void;
 }) {
   const [peek, setPeek] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
@@ -103,8 +105,6 @@ export function ReportDashboard({
         )}
       </section>
 
-      <OwnerLinkBackup url={`${shareUrl}?key=${ownerToken}`} />
-
       {!unlocked && <InviteSection view={view} shareUrl={shareUrl} />}
 
       {report && selfScores && (
@@ -126,19 +126,43 @@ export function ReportDashboard({
       )}
 
       {unlocked && content.modes[view.mode].anonymous && <InviteSection view={view} shareUrl={shareUrl} />}
+
+      <OwnerLinkBackup url={`${shareUrl}?key=${ownerToken}`} />
+
+      <button
+        type="button"
+        onClick={onLeaveOwner}
+        className="mt-4 self-center px-3 py-2 text-[13px] font-medium text-muted underline underline-offset-4 hover:text-ink"
+      >
+        내가 만든 거울이 아닌가요? 방문자로 답하기
+      </button>
+
       <Footer />
     </main>
   );
 }
 
 function OwnerLinkBackup({ url }: { url: string }) {
+  const [open, setOpen] = useState(false);
   return (
-    <aside className="mt-7 rounded-2xl border border-line bg-surface p-5">
-      <p className="text-[15px] leading-relaxed text-ink/90">
-        인앱 브라우저를 닫으면 기록이 날아갈 수 있어요. <b className="font-bold text-warn">관리 링크는 나에게 카톡·메모로 저장해두세요!</b>
-      </p>
-      <CopyButton className="mt-4" text={url} label="내 성적표 관리 링크 복사" />
-      <p className="mt-3 text-[13px] text-muted">이 링크를 가진 사람은 주인 화면을 볼 수 있어요. 나만 보관하면 돼요.</p>
+    <aside className="mt-12 rounded-2xl border border-line bg-surface">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={() => setOpen((prev) => !prev)}
+        className="flex min-h-14 w-full items-center justify-between gap-3 px-5 py-4 text-left text-[14px] font-semibold text-muted hover:text-ink"
+      >
+        <span>다른 기기에서도 내 성적표 보기 (나만 보관)</span>
+        <ChevronDown className={`size-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
+      </button>
+      {open && (
+        <div className="border-t border-line px-5 pt-4 pb-5">
+          <p className="text-[14px] leading-relaxed text-ink/90">
+            <b className="font-bold text-warn">이 링크를 남에게 보내면 상대방도 주인 화면을 보게 돼요.</b> 꼭 나에게만(카톡 나와의 채팅·메모장) 보관하세요!
+          </p>
+          <CopyButton tone="secondary" className="mt-4" text={url} label="나만 보는 관리 링크 복사 (공유 금지)" />
+        </div>
+      )}
     </aside>
   );
 }
@@ -173,7 +197,9 @@ function InviteSection({ view, shareUrl }: { view: RoomView; shareUrl: string })
   const text = `나는 "${claim.selfText}" ${claim.score}%라고 생각하는데 ${copy.shareNudge}`;
   const [main, ...rest] = copy.inviteActions.map((action, i) => {
     const tone = i === 0 ? "primary" : "secondary";
-    if (action === "link") return <CopyButton key={action} tone={tone} text={shareUrl} label="공유 링크 복사" />;
+    if (action === "link") {
+      return <CopyButton key={action} tone={tone} text={shareUrl} label={`${content.modes[view.mode].voterNoun}에게 보낼 링크 복사`} />;
+    }
     if (action === "save") {
       return (
         <Button key={action} tone={tone} disabled={!card.image} onClick={() => setOpen(true)}>
