@@ -1,11 +1,12 @@
 "use client";
 
 import { Download, Share, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import { canShareFile, isInAppBrowser, shareFile, xIntent } from "@/shared/share";
 import { CopyButton } from "./CopyButton";
 import { Button, buttonClass, Notice } from "./ui";
 import type { CardImage } from "./useCardImage";
+import { useModal } from "./useModal";
 
 /** 카드 저장·공유 창. 공유가 되면 공유를, 앱 안 브라우저면 길게 눌러 저장을 앞세운다. */
 export function CardShareModal({
@@ -26,21 +27,10 @@ export function CardShareModal({
   onClose: () => void;
   onSaved: () => void;
 }) {
-  const dialog = useRef<HTMLDialogElement>(null);
+  const dialog = useModal();
   const [shareable, setShareable] = useState(() => canShareFile(image.file));
   const [inApp] = useState(isInAppBrowser);
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const element = dialog.current;
-    element?.showModal();
-    const { overflow } = document.body.style;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = overflow;
-      element?.close();
-    };
-  }, []);
 
   const share = async () => {
     const result = await shareFile(image.file, `${text}\n${url}`);

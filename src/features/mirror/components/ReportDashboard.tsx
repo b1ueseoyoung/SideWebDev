@@ -13,6 +13,7 @@ import { content, defaultStampId, findStamp, pursuitLabel } from "../questions";
 import type { MirrorReport, NoteView, RoomView } from "../types";
 import { CardShareModal } from "./CardShareModal";
 import { CopyButton } from "./CopyButton";
+import { LeaveOwnerDialog } from "./LeaveOwnerDialog";
 import { ReportBody } from "./ReportBody";
 import { StampSelector } from "./StampSelector";
 import { Button, buttonClass, Notice, SectionTitle, TopBar } from "./ui";
@@ -34,6 +35,8 @@ export function ReportDashboard({
 }) {
   const [peek, setPeek] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
+  const [leaving, setLeaving] = useState(false);
+  const ownerUrl = `${shareUrl}?key=${ownerToken}`;
   const copy = modeCopy(view.mode);
   const { responseCount, unlockThreshold, report, selfScores } = view;
   const unlocked = responseCount >= unlockThreshold;
@@ -127,15 +130,16 @@ export function ReportDashboard({
 
       {unlocked && content.modes[view.mode].anonymous && <InviteSection view={view} shareUrl={shareUrl} />}
 
-      <OwnerLinkBackup url={`${shareUrl}?key=${ownerToken}`} />
+      <OwnerLinkBackup url={ownerUrl} />
 
       <button
         type="button"
-        onClick={onLeaveOwner}
+        onClick={() => setLeaving(true)}
         className="mt-4 self-center px-3 py-2 text-[13px] font-medium text-muted underline underline-offset-4 hover:text-ink"
       >
         내가 만든 거울이 아닌가요? 방문자로 답하기
       </button>
+      {leaving && <LeaveOwnerDialog ownerUrl={ownerUrl} onClose={() => setLeaving(false)} onConfirm={onLeaveOwner} />}
 
       <Footer />
     </main>
