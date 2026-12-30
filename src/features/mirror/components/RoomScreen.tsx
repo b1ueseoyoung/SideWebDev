@@ -4,7 +4,7 @@ import { MotionConfig } from "framer-motion";
 import { Loader2 } from "lucide-react";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { errorMessage, fetchRoom } from "../client";
-import { readOwnerToken, readReveal, saveOwnerToken, saveReveal, subscribeOwnerToken } from "../ownerToken";
+import { readOwnerToken, readReveal, saveOwnerToken, saveReveal, subscribeStored } from "../ownerToken";
 import type { Reveal, RoomView, SubmitResponseResult } from "../types";
 import { ReportDashboard } from "./ReportDashboard";
 import { Button, Notice, Screen } from "./ui";
@@ -17,8 +17,14 @@ import { VoteFlow } from "./VoteFlow";
  */
 export function RoomScreen({ code, shareUrl, initialView }: { code: string; shareUrl: string; initialView: RoomView | null }) {
   const token = useSyncExternalStore(
-    subscribeOwnerToken,
+    subscribeStored,
     () => readOwnerToken(code),
+    () => null,
+  );
+  // 서버는 이 브라우저에 저장된 답을 모른다. 첫 그림은 서버와 똑같이 "없음" 으로 맞추고, 연결된 뒤에 읽는다.
+  const storedReveal = useSyncExternalStore(
+    subscribeStored,
+    () => readReveal(code),
     () => null,
   );
   const [view, setView] = useState<RoomView | null>(initialView);
@@ -89,7 +95,7 @@ export function RoomScreen({ code, shareUrl, initialView }: { code: string; shar
   let body;
   if (view && !ownerPending) {
     if (view.isOwner && token) body = <ReportDashboard view={view} ownerToken={token} shareUrl={shareUrl} onRefresh={load} onLeaveOwner={leaveOwner} />;
-    else if (view.hasVoted) body = <VotedScreen view={view} reveal={justVoted ?? readReveal(code)} fresh={justVoted !== null} shareUrl={shareUrl} />;
+    else if (view.hasVoted) body = <VotedScreen view={view} reveal={justVoted ?? storedReveal} fresh={justVoted !== null} shareUrl={shareUrl} />;
     else body = <VoteFlow view={view} onVoted={onVoted} onAlreadyVoted={load} />;
   } else if (error) {
     body = (

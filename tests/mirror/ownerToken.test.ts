@@ -50,6 +50,24 @@ describe("ownerToken", () => {
     expect(readReveal("room7")).toBeNull();
   });
 
+  it("저장값이 그대로면 같은 객체를, 방이나 값이 바뀌면 그에 맞는 답을 준다", () => {
+    stubLocalStorage();
+    const first = makeReveal(QUESTION_COUNT);
+    const second = { ...first, voterScores: first.voterScores.map(() => 50 as const) };
+    saveReveal("roomA", first);
+    expect(readReveal("roomA")).toBe(readReveal("roomA"));
+    expect(readReveal("roomB")).toBeNull();
+    expect(readReveal("roomA")).toEqual(first);
+    saveReveal("roomA", second);
+    expect(readReveal("roomA")).toEqual(second);
+  });
+
+  it("깨진 저장값은 무시한다", () => {
+    const data = stubLocalStorage();
+    data.set("mirror_reveal_broken", "{oops");
+    expect(readReveal("broken")).toBeNull();
+  });
+
   it("주인 토큰 저장과 삭제가 동작한다", () => {
     const data = stubLocalStorage();
     saveOwnerToken("abc1234", "tok_test");

@@ -28,7 +28,8 @@ function write(key: string, value: string | null) {
 
 export const readOwnerToken = (code: string) => read(ownerKey(code));
 export const saveOwnerToken = (code: string, token: string | null) => write(ownerKey(code), token);
-export function subscribeOwnerToken(notify: () => void) {
+/** 주인 토큰이나 저장된 답이 바뀌면 알린다. */
+export function subscribeStored(notify: () => void) {
   listeners.add(notify);
   return () => {
     listeners.delete(notify);
@@ -36,11 +37,18 @@ export function subscribeOwnerToken(notify: () => void) {
 }
 
 export const saveReveal = (code: string, reveal: Reveal) => write(revealKey(code), JSON.stringify(reveal));
-export function readReveal(code: string): Reveal | null {
+function parseReveal(raw: string | null): Reveal | null {
   try {
-    const parsed = JSON.parse(read(revealKey(code)) ?? "null") as Reveal | null;
+    const parsed = JSON.parse(raw ?? "null") as Reveal | null;
     return parsed && Array.isArray(parsed.diffs) && parsed.diffs.length === QUESTION_COUNT ? parsed : null;
   } catch {
     return null;
   }
+}
+/** 저장값이 그대로면 같은 객체를 돌려준다. useSyncExternalStore 는 매번 새 객체를 주면 끝없이 다시 그린다. */
+let lastRead: { raw: string | null; reveal: Reveal | null } = { raw: null, reveal: null };
+export function readReveal(code: string): Reveal | null {
+  const raw = read(revealKey(code));
+  if (raw !== lastRead.raw) lastRead = { raw, reveal: parseReveal(raw) };
+  return lastRead.reveal;
 }
