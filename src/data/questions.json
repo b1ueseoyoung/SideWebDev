@@ -1,0 +1,427 @@
+{
+  "version": 2,
+  "scale": [
+    { "value": 0, "label": "전혀 아님" },
+    { "value": 25, "label": "글쎄" },
+    { "value": 50, "label": "반반" },
+    { "value": 75, "label": "꽤 그럼" },
+    { "value": 100, "label": "빼박" }
+  ],
+  "modes": {
+    "x": {
+      "id": "x",
+      "label": "𝕏 X · 트친",
+      "shortLabel": "X·트친",
+      "unlockThreshold": 3,
+      "voterNoun": "트친",
+      "cardSubtitle": "트친들이 증언한 내 탐라 현실",
+      "anonymous": true,
+      "tagline": "익명 거울치료",
+      "tieBreakPriority": [0, 2, 3, 4, 1, 5, 8, 6, 7, 9],
+      "axes": ["멘탈 쿨함", "탐라 정상인", "고집·논쟁", "교류·눈치", "본계·호감"],
+      "questions": [
+        {
+          "id": "cool_mention",
+          "axisIndex": 0,
+          "selfText": "탐라에서 누가 살짝 틱틱대거나 긁는 멘션을 날려도, 겉으로만 괜찮은 척하지 않고 금방 털어내는 편이다",
+          "cardText": "긁혀도 금방 털어냄",
+          "voterText": "이 사람, 탐라에서 누가 살짝 틱틱대거나 긁는 멘션을 날려도, 겉으로만 괜찮은 척하지 않고 금방 털어내는 편이다"
+        },
+        {
+          "id": "cool_reaction",
+          "axisIndex": 0,
+          "selfText": "내가 정성 들여 쓴 글에 반응이 적거나 무시당해도 크게 신경 쓰지 않고 넘기는 편이다",
+          "cardText": "반응 없어도 신경 안 씀",
+          "voterText": "이 사람, 정성 들여 쓴 글에 반응이 적거나 무시당해도 크게 신경 쓰지 않고 넘기는 편이다"
+        },
+        {
+          "id": "normal_calm",
+          "axisIndex": 1,
+          "selfText": "솔직히 내 탐라에서 나는 꽤 차분하고 정상인 축에 속한다",
+          "cardText": "내 탐라에선 내가 정상인",
+          "voterText": "이 사람, 솔직히 탐라에서 꽤 차분하고 정상인 축에 속한다"
+        },
+        {
+          "id": "normal_dawn",
+          "axisIndex": 1,
+          "selfText": "새벽에 감성 터지거나 뻘글 올려놓고 다음 날 아침에 삭제·이불 킥하는 편은 아니다",
+          "cardText": "새벽 뻘글로 이불킥 안 함",
+          "voterText": "이 사람, 새벽에 감성 터지거나 뻘글 올려놓고 다음 날 아침에 삭제·이불 킥하는 편은 아니다"
+        },
+        {
+          "id": "yield_debate",
+          "axisIndex": 2,
+          "selfText": "탐라에서 의견이 갈리거나 투닥거릴 때, 내 생각이 틀렸으면 깔끔하게 인정하고 굽히는 편이다",
+          "cardText": "틀리면 깔끔하게 인정함",
+          "voterText": "이 사람, 탐라에서 의견이 갈리거나 투닥거릴 때, 자기 생각이 틀렸으면 깔끔하게 인정하고 굽히는 편이다"
+        },
+        {
+          "id": "yield_taste",
+          "axisIndex": 2,
+          "selfText": "누가 내 취향이나 의견에 반박해도 끝까지 이기려 들지 않고 여유롭게 받아들이는 편이다",
+          "cardText": "반박당해도 여유로움",
+          "voterText": "이 사람, 누가 자기 취향이나 의견에 반박해도 끝까지 이기려 들지 않고 여유롭게 받아들이는 편이다"
+        },
+        {
+          "id": "social_react",
+          "axisIndex": 3,
+          "selfText": "트친들 글에도 적당히 반응 잘 챙기고, 일방적으로 내 얘기만 쏟아내는 편은 아니다",
+          "cardText": "트친 글에 반응 잘 챙김",
+          "voterText": "이 사람, 트친들 글에도 적당히 반응 잘 챙기고, 일방적으로 자기 얘기만 쏟아내는 편은 아니다"
+        },
+        {
+          "id": "social_mood",
+          "axisIndex": 3,
+          "selfText": "탐라 분위기 파악이 빨라서, 괜히 분위기 싸하게 만들거나 눈치 없다는 소리 들을 일은 없다",
+          "cardText": "탐라 분위기 파악 빠름",
+          "voterText": "이 사람, 탐라 분위기 파악이 빨라서, 괜히 분위기 싸하게 만들거나 눈치 없다는 소리 들을 일은 없다"
+        },
+        {
+          "id": "real_same",
+          "axisIndex": 4,
+          "selfText": "트위터에서 보이는 내 이미지랑 실제 내 성격은 크게 다르지 않을 것 같다",
+          "cardText": "트위터랑 실제가 똑같음",
+          "voterText": "이 사람, 트위터에서 보이는 이미지랑 실제 성격이 크게 다르지 않을 것 같다"
+        },
+        {
+          "id": "real_likable",
+          "axisIndex": 4,
+          "selfText": "솔직히 트친들이 나를 꽤 재밌고 괜찮은 사람으로 보고 있을 것 같다",
+          "cardText": "트친들 눈에 호감임",
+          "voterText": "이 사람, 솔직히 트친인 내가 봐도 꽤 재밌고 괜찮은 사람이다"
+        }
+      ]
+    },
+    "insta": {
+      "id": "insta",
+      "label": "📸 인스타 · 인친",
+      "shortLabel": "인스타·인친",
+      "unlockThreshold": 3,
+      "voterNoun": "인친",
+      "cardSubtitle": "인친들이 보는 내 스토리 vs 실제",
+      "anonymous": true,
+      "tagline": "익명 거울치료",
+      "tieBreakPriority": [1, 2, 0, 7, 3, 6, 8, 4, 5, 9],
+      "axes": ["꾸안꾸 쿨함", "현생 일치도", "DM·소통", "감성·센스", "여유·호감"],
+      "questions": [
+        {
+          "id": "natural_post",
+          "axisIndex": 0,
+          "selfText": "스토리나 피드 올릴 때 각 잡고 꾸미기보다 자연스럽게 올리는 편이다",
+          "cardText": "각 안 잡고 그냥 올림",
+          "voterText": "이 사람, 스토리나 피드 올릴 때 각 잡고 꾸미기보다 자연스럽게 올리는 편이다"
+        },
+        {
+          "id": "viewer_check",
+          "axisIndex": 0,
+          "selfText": "스토리 올려놓고 누가 봤는지 조회수 목록을 수시로 들락거리지는 않는다",
+          "cardText": "조회수 집착 안 함",
+          "voterText": "이 사람, 스토리 올려놓고 누가 봤는지 조회수 목록을 수시로 들락거리지는 않을 것 같다"
+        },
+        {
+          "id": "real_daily",
+          "axisIndex": 1,
+          "selfText": "내 인스타에 올라오는 깔끔하고 열심히 사는 모습은 실제 내 일상과 거의 같다",
+          "cardText": "인스타 속 일상이 진짜임",
+          "voterText": "이 사람, 인스타에 올라오는 깔끔하고 열심히 사는 모습이 실제 일상과 거의 같다"
+        },
+        {
+          "id": "real_mood",
+          "axisIndex": 1,
+          "selfText": "인스타에서 풍기는 내 분위기가 실제 내 성격이랑 거의 똑같다",
+          "cardText": "인스타랑 실제가 똑같음",
+          "voterText": "이 사람, 인스타에서 풍기는 분위기가 실제 성격이랑 거의 똑같다"
+        },
+        {
+          "id": "dm_reply",
+          "axisIndex": 2,
+          "selfText": "인스타 DM이나 스토리 답장이 오면 며칠씩 묵히지 않고 깔끔하게 답장하는 편이다",
+          "cardText": "DM 안 묵히고 답장함",
+          "voterText": "이 사람, 인스타 DM이나 스토리 답장이 오면 며칠씩 묵히지 않고 깔끔하게 답장하는 편이다"
+        },
+        {
+          "id": "give_react",
+          "axisIndex": 2,
+          "selfText": "남들 스토리나 피드에도 반응 잘 챙기고, 나만 관심받으려 하는 편은 아니다",
+          "cardText": "남의 스토리도 잘 챙김",
+          "voterText": "이 사람, 남들 스토리나 피드에도 반응 잘 챙기고, 자기만 관심받으려 하는 편은 아니다"
+        },
+        {
+          "id": "feed_sense",
+          "axisIndex": 3,
+          "selfText": "솔직히 내 피드나 스토리 구도·선곡 센스가 꽤 괜찮은 편이라고 생각한다",
+          "cardText": "구도·선곡 센스 있음",
+          "voterText": "이 사람, 솔직히 피드나 스토리 구도·선곡 센스가 꽤 괜찮은 편이다"
+        },
+        {
+          "id": "no_cringe",
+          "axisIndex": 3,
+          "selfText": "스토리에 과하게 허세 부리거나 오글거리는 멘트를 올리는 편은 아니다",
+          "cardText": "허세·오글 멘트 안 올림",
+          "voterText": "이 사람, 스토리에 과하게 허세 부리거나 오글거리는 멘트를 올리는 편은 아니다"
+        },
+        {
+          "id": "no_compare",
+          "axisIndex": 4,
+          "selfText": "남이 올린 잘나가는 스토리 보고 은근히 비교하거나 긁히는 편은 아니다",
+          "cardText": "남의 스토리에 안 긁힘",
+          "voterText": "이 사람, 남이 올린 잘나가는 스토리 보고 은근히 비교하거나 긁히는 편은 아니다"
+        },
+        {
+          "id": "likable_story",
+          "axisIndex": 4,
+          "selfText": "인친들이 내 스토리를 보면서 은근히 재밌거나 호감 간다고 느낄 것 같다",
+          "cardText": "인친들 눈에 호감임",
+          "voterText": "이 사람, 스토리를 보고 있으면 은근히 재밌거나 호감이 간다"
+        }
+      ]
+    },
+    "kakao": {
+      "id": "kakao",
+      "label": "💬 카톡 · 현생 친구",
+      "shortLabel": "카톡·현생 친구",
+      "unlockThreshold": 3,
+      "voterNoun": "친구",
+      "cardSubtitle": "단톡방 애들이 폭로한 내 현생",
+      "anonymous": true,
+      "tagline": "익명 거울치료",
+      "tieBreakPriority": [0, 2, 3, 6, 4, 7, 1, 5, 8, 9],
+      "axes": ["카톡·답장", "약속·실행력", "고집·논쟁", "멘탈·눈치", "의리·호감"],
+      "questions": [
+        {
+          "id": "reply_speed",
+          "axisIndex": 0,
+          "selfText": "카톡 알림 미리보기만 보고 묵히거나 읽씹해서 친구들 답답하게 만드는 편은 아니다",
+          "cardText": "카톡 읽씹 안 함",
+          "voterText": "이 사람, 카톡 알림 미리보기만 보고 묵히거나 읽씹해서 친구들 답답하게 만드는 편은 아니다"
+        },
+        {
+          "id": "group_chat",
+          "axisIndex": 0,
+          "selfText": "단톡방에서 얘기 나올 때 자기 할 말만 하고 쏙 빠지는 편은 아니다",
+          "cardText": "할 말만 하고 안 사라짐",
+          "voterText": "이 사람, 단톡방에서 얘기 나올 때 자기 할 말만 하고 쏙 빠지는 편은 아니다"
+        },
+        {
+          "id": "keep_promise",
+          "axisIndex": 1,
+          "selfText": "'조만간 보자', '내일부터 진짜 함' 해놓고 흐지부지 파토 내는 편은 아니다",
+          "cardText": "말만 하고 파토 안 냄",
+          "voterText": "이 사람, '조만간 보자', '내일부터 진짜 함' 해놓고 흐지부지 파토 내는 편은 아니다"
+        },
+        {
+          "id": "on_time",
+          "axisIndex": 1,
+          "selfText": "약속 시간 잘 지켜서 친구들 밖에서 기다리게 만드는 일은 거의 없다",
+          "cardText": "약속 시간 잘 지킴",
+          "voterText": "이 사람, 약속 시간 잘 지켜서 친구들 밖에서 기다리게 만드는 일은 거의 없다"
+        },
+        {
+          "id": "yield_debate",
+          "axisIndex": 2,
+          "selfText": "단톡방이나 술자리에서 의견 갈릴 때, 내 생각이 틀렸으면 깔끔하게 인정하고 굽히는 편이다",
+          "cardText": "틀리면 깔끔하게 인정함",
+          "voterText": "이 사람, 단톡방이나 술자리에서 의견 갈릴 때, 자기 생각이 틀렸으면 깔끔하게 인정하고 굽히는 편이다"
+        },
+        {
+          "id": "easy_menu",
+          "axisIndex": 2,
+          "selfText": "메뉴나 일정 정할 때 까다롭게 굴거나 고집 피우지 않고 무난하게 맞추는 편이다",
+          "cardText": "메뉴 고집 안 부림",
+          "voterText": "이 사람, 메뉴나 일정 정할 때 까다롭게 굴거나 고집 피우지 않고 무난하게 맞추는 편이다"
+        },
+        {
+          "id": "take_roast",
+          "axisIndex": 3,
+          "selfText": "친구들이 장난으로 팩폭 날려도 잘 안 긁히고 웃으면서 넘기는 편이다",
+          "cardText": "팩폭 맞아도 안 긁힘",
+          "voterText": "이 사람, 친구들이 장난으로 팩폭 날려도 잘 안 긁히고 웃으면서 넘기는 편이다"
+        },
+        {
+          "id": "read_room",
+          "axisIndex": 3,
+          "selfText": "분위기 파악이 빨라서 괜히 분위기 싸하게 만들거나 눈치 없다는 소리 들을 일은 없다",
+          "cardText": "분위기 파악 빠름",
+          "voterText": "이 사람, 분위기 파악이 빨라서 괜히 분위기 싸하게 만들거나 눈치 없다는 소리 들을 일은 없다"
+        },
+        {
+          "id": "good_listener",
+          "axisIndex": 4,
+          "selfText": "친구 고민이나 힘든 얘기 들을 때 영혼 없이 대충 넘기지 않고 진심으로 들어준다",
+          "cardText": "고민 진심으로 들어줌",
+          "voterText": "이 사람, 친구 고민이나 힘든 얘기 들을 때 영혼 없이 대충 넘기지 않고 진심으로 들어준다"
+        },
+        {
+          "id": "reliable",
+          "axisIndex": 4,
+          "selfText": "솔직히 우리 무리에서 나는 꽤 믿음직하고 호감 가는 친구 축에 속한다",
+          "cardText": "무리에서 믿음직한 친구",
+          "voterText": "이 사람, 솔직히 우리 무리에서 꽤 믿음직하고 호감 가는 친구 축에 속한다"
+        }
+      ]
+    },
+    "couple": {
+      "id": "couple",
+      "label": "💘 연인",
+      "shortLabel": "연인",
+      "unlockThreshold": 1,
+      "voterNoun": "연인",
+      "cardSubtitle": "연인이 진단한 내 연애 거울치료",
+      "anonymous": false,
+      "tagline": "1:1 커플 직구 거울치료",
+      "tieBreakPriority": [1, 0, 4, 5, 2, 7, 6, 3, 8, 9],
+      "axes": ["싸움·사과", "연락·안심", "질투·쿨함", "눈치·주도력", "다정함·매력"],
+      "questions": [
+        {
+          "id": "express_hurt",
+          "axisIndex": 0,
+          "selfText": "서운한 게 생기면 혼자 꿍해있지 않고 말로 예쁘게 잘 푸는 편이다",
+          "cardText": "서운해도 예쁘게 말함",
+          "voterText": "이 사람, 서운한 게 생기면 혼자 꿍해있지 않고 말로 예쁘게 잘 푸는 편이다"
+        },
+        {
+          "id": "first_sorry",
+          "axisIndex": 0,
+          "selfText": "다투거나 분위기 싸해지면 자존심 안 세우고 먼저 손 내미는 편이다",
+          "cardText": "싸워도 자존심 안 세움",
+          "voterText": "이 사람, 다투거나 분위기 싸해지면 자존심 안 세우고 먼저 손 내미는 편이다"
+        },
+        {
+          "id": "keep_contact",
+          "axisIndex": 1,
+          "selfText": "바빠도 틈틈이 연락 잘 챙겨서 상대방 불안하게 하지 않는 편이다",
+          "cardText": "바빠도 연락 잘 챙김",
+          "voterText": "이 사람, 바빠도 틈틈이 연락 잘 챙겨서 나를 불안하게 하지 않는 편이다"
+        },
+        {
+          "id": "share_plan",
+          "axisIndex": 1,
+          "selfText": "일정이나 약속이 생기면 나중에 말하지 않고 미리미리 잘 공유하는 편이다",
+          "cardText": "약속 생기면 미리 말함",
+          "voterText": "이 사람, 일정이나 약속이 생기면 나중에 말하지 않고 미리미리 잘 공유하는 편이다"
+        },
+        {
+          "id": "no_jealousy",
+          "axisIndex": 2,
+          "selfText": "이성 친구나 연락 문제에서 과하게 질투하거나 긁히지 않고 쿨한 편이다",
+          "cardText": "질투 안 하고 쿨함",
+          "voterText": "이 사람, 이성 친구나 연락 문제에서 과하게 질투하거나 긁히지 않고 쿨한 편이다"
+        },
+        {
+          "id": "no_overthink",
+          "axisIndex": 2,
+          "selfText": "상대방의 사소한 말투나 답장 텀에 과몰입해서 혼자 상상의 나래를 펼치진 않는다",
+          "cardText": "답장 늦어도 과몰입 안 함",
+          "voterText": "이 사람, 내 사소한 말투나 답장 텀에 과몰입해서 혼자 상상의 나래를 펼치진 않는다"
+        },
+        {
+          "id": "remember_taste",
+          "axisIndex": 3,
+          "selfText": "상대방이 지나가듯 말한 취향이나 사소한 변화를 꽤 잘 기억하고 챙긴다",
+          "cardText": "지나가듯 한 말도 기억함",
+          "voterText": "이 사람, 내가 지나가듯 말한 취향이나 사소한 변화를 꽤 잘 기억하고 챙긴다"
+        },
+        {
+          "id": "lead_date",
+          "axisIndex": 3,
+          "selfText": "데이트 메뉴나 약속 정할 때 '아무거나'만 안 하고 적극적으로 정하는 편이다",
+          "cardText": "'아무거나'라고 안 함",
+          "voterText": "이 사람, 데이트 메뉴나 약속 정할 때 '아무거나'만 안 하고 적극적으로 정하는 편이다"
+        },
+        {
+          "id": "express_love",
+          "axisIndex": 4,
+          "selfText": "표현에 인색하지 않고 고마움이나 애정 표현을 꽤 잘 하는 편이다",
+          "cardText": "애정 표현 안 아낌",
+          "voterText": "이 사람, 표현에 인색하지 않고 고마움이나 애정 표현을 꽤 잘 하는 편이다"
+        },
+        {
+          "id": "good_partner",
+          "axisIndex": 4,
+          "selfText": "솔직히 이 정도면 나 꽤 다정하고 괜찮은 애인이다",
+          "cardText": "꽤 다정한 애인임",
+          "voterText": "이 사람, 솔직히 이 정도면 꽤 다정하고 괜찮은 애인이다"
+        }
+      ]
+    }
+  },
+  "pursuits": [
+    { "id": "cool_normal", "label": "차분하고 쿨한 정상인" },
+    { "id": "funny_sense", "label": "웃기고 센스 있는 사람" },
+    { "id": "sweet_harmless", "label": "다정하고 무해한 사람" },
+    { "id": "firm_taste", "label": "취향 확고하고 멋있는 사람" },
+    { "id": "busy_life", "label": "현생 열심히 사는 사람" },
+    { "id": "chic_calm", "label": "은근 시크하고 덤덤한 사람" }
+  ],
+  "realities": [
+    { "id": "glass_cool", "label": "겉으론 센 척하는 유리멘탈" },
+    { "id": "cute_clumsy", "label": "생각보다 허당" },
+    { "id": "all_talk", "label": "말만 많고 실행 안 함" },
+    { "id": "dawn_danger", "label": "새벽에 위험한 사람" },
+    { "id": "funny_weird", "label": "이미 정상은 아닌데 웃김" },
+    { "id": "stubborn_way", "label": "고집 센 마이웨이" },
+    { "id": "secret_warm", "label": "근데 의외로 다정함" },
+    { "id": "real_solid", "label": "진짜 쿨하고 진국임" }
+  ],
+  "testimonies": [
+    { "id": "only_you_dont_know", "tone": "roast", "label": "본인만 모르는 거 같아서 눌러줌" },
+    { "id": "pretend_cool", "tone": "roast", "label": "아니 지난번에 긁혀놓고 쿨한 척함" },
+    { "id": "never_yield", "tone": "roast", "label": "고집 꺾는 걸 본 적이 없음" },
+    { "id": "talk_rule", "tone": "roast", "label": "말만 많고 실행 안 하는 거 국룰" },
+    { "id": "not_normal_funny", "tone": "roast", "label": "솔직히 정상인은 아님 근데 웃김" },
+    { "id": "reply_faster", "tone": "roast", "label": "답장 좀 빨리해라 진짜" },
+    { "id": "dawn_risk", "tone": "roast", "label": "새벽에 감성 터질 때 좀 위험함" },
+    { "id": "mirror_urgent", "tone": "roast", "label": "거울 시급해서 익명 빌림", "anonymousOnly": true },
+    { "id": "self_love_win", "tone": "roast", "label": "자기애 하나는 인정함" },
+    { "id": "actually_solid", "tone": "warm", "label": "욕하려고 들어왔는데 생각보다 진국임" },
+    { "id": "good_rep", "tone": "warm", "label": "본인 생각보다 주변 평판 좋음" },
+    { "id": "annoyingly_sweet", "tone": "warm", "label": "은근 다정해서 킹받음" },
+    { "id": "mood_maker", "tone": "warm", "label": "있으면 분위기 살아남" },
+    { "id": "meta_accurate", "tone": "warm", "label": "이 정도면 메타인지 꽤 정확함" }
+  ],
+  "rebuttalStamps": [
+    { "id": "deny", "label": "인정 못 함", "color": "#FF3B5C" },
+    { "id": "unfair", "label": "억울함", "color": "#FFB020" },
+    { "id": "no_rebuttal", "label": "반박 불가", "color": "#818CF8" },
+    { "id": "im_right", "label": "내가 맞지", "color": "#00E5A0" }
+  ],
+  "grades": {
+    "terminal": {
+      "title": "중증 망상 말기 (거울 압수)",
+      "color": "#FF3B5C",
+      "comment": "자기애가 대기권 돌파. {voter}들이 참다못해 익명으로 터짐",
+      "directComment": "자기애가 대기권 돌파. {voter}이 참다못해 직구로 터짐"
+    },
+    "royal": {
+      "title": "고급 자아도취 공주·왕자병",
+      "color": "#FF6B4A",
+      "comment": "본인 필터를 남들 기준보다 2단계쯤 세게 씌워서 살고 있음"
+    },
+    "shameless": {
+      "title": "은근 자기애 넘치는 뻔뻔함",
+      "color": "#FFB020",
+      "comment": "전반적으론 괜찮은데 한두 문항에서 확실히 들켰음"
+    },
+    "ai_meta": {
+      "title": "소름 돋는 메타인지 AI",
+      "color": "#00E5A0",
+      "comment": "자기 객관화 완성. 거울 보고 사는 냉정한 현실주의자"
+    },
+    "humble_like": {
+      "title": "겸손한 척하는 호감형",
+      "color": "#38BDF8",
+      "comment": "본인만 모르게 주변 평판이 생각보다 꽤 좋은 편"
+    },
+    "basement": {
+      "title": "자존감 지하실 탐험가",
+      "color": "#818CF8",
+      "comment": "본인은 깎아내리는데 주변은 진국으로 보는 중"
+    },
+    "no_self_hate": {
+      "title": "자학 금지령 (주변 평판 최상급)",
+      "color": "#A78BFA",
+      "comment": "당장 자신감 올려도 됨. {voter}들 호감도 풀충전 상태",
+      "directComment": "당장 자신감 올려도 됨. {voter} 호감도 풀충전 상태"
+    }
+  }
+}
