@@ -1,0 +1,45 @@
+/** 방 주인 토큰과 내가 낸 답을 이 브라우저에 보관한다. 저장이 막힌 웹뷰에서는 화면이 떠 있는 동안만 기억한다. */
+import type { Reveal } from "./types";
+
+const memory = new Map<string, string>();
+const listeners = new Set<() => void>();
+const ownerKey = (code: string) => `mirror_owner_${code}`;
+const revealKey = (code: string) => `mirror_reveal_${code}`;
+
+function read(key: string): string | null {
+  try {
+    return window.localStorage.getItem(key) ?? memory.get(key) ?? null;
+  } catch {
+    return memory.get(key) ?? null;
+  }
+}
+function write(key: string, value: string | null) {
+  if (value === null) memory.delete(key);
+  else memory.set(key, value);
+  try {
+    if (value === null) window.localStorage.removeItem(key);
+    else window.localStorage.setItem(key, value);
+  } catch {
+    // 사파리 비공개 모드·저장 차단 웹뷰: 메모리에만 남긴다.
+  }
+  listeners.forEach((notify) => notify());
+}
+
+export const readOwnerToken = (code: string) => read(ownerKey(code));
+export const saveOwnerToken = (code: string, token: string | null) => write(ownerKey(code), token);
+export function subscribeOwnerToken(notify: () => void) {
+  listeners.add(notify);
+  return () => {
+    listeners.delete(notify);
+  };
+}
+
+export const saveReveal = (code: string, reveal: Reveal) => write(revealKey(code), JSON.stringify(reveal));
+export function readReveal(code: string): Reveal | null {
+  try {
+    const parsed = JSON.parse(read(revealKey(code)) ?? "null") as Reveal | null;
+    return parsed && Array.isArray(parsed.diffs) && parsed.diffs.length === 7 ? parsed : null;
+  } catch {
+    return null;
+  }
+}
