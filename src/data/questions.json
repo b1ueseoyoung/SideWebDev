@@ -10,7 +10,7 @@
   "modes": {
     "x": {
       "id": "x",
-      "label": "𝕏 X · 트친",
+      "label": "X · 트친",
       "shortLabel": "X·트친",
       "unlockThreshold": 3,
       "voterNoun": "트친",
@@ -94,7 +94,7 @@
     },
     "insta": {
       "id": "insta",
-      "label": "📸 인스타 · 인친",
+      "label": "인스타 · 인친",
       "shortLabel": "인스타·인친",
       "unlockThreshold": 3,
       "voterNoun": "인친",
@@ -178,7 +178,7 @@
     },
     "kakao": {
       "id": "kakao",
-      "label": "💬 카톡 · 현생 친구",
+      "label": "카톡 · 현생 친구",
       "shortLabel": "카톡·현생 친구",
       "unlockThreshold": 3,
       "voterNoun": "친구",
@@ -262,7 +262,7 @@
     },
     "couple": {
       "id": "couple",
-      "label": "💘 연인",
+      "label": "연인",
       "shortLabel": "연인",
       "unlockThreshold": 1,
       "voterNoun": "연인",

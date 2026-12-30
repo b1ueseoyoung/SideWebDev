@@ -14,6 +14,7 @@ import { content, DEFAULT_MODE, MODE_IDS, QUESTION_COUNT } from "../questions";
 import type { ModeId, ScaleValue } from "../types";
 import { ChoiceGrid } from "./ChoiceGrid";
 import { MirrorHero } from "./MirrorHero";
+import { ModeIcon } from "./ModeIcon";
 import { QuestionDeck } from "./QuestionDeck";
 import { BottomBar, Button, Notice, Screen, TopBar } from "./ui";
 
@@ -84,7 +85,10 @@ export function CreateFlow() {
                     }}
                     className="group flex min-h-[104px] flex-col justify-between gap-2 rounded-2xl border border-line-strong bg-surface p-4 text-left transition-colors hover:bg-elevated active:bg-elevated"
                   >
-                    <ModeLabel label={content.modes[id].label} />
+                    <span className="flex items-center gap-2 text-[15px] leading-snug font-bold tracking-[-0.03em] break-keep">
+                      <ModeIcon mode={id} />
+                      {content.modes[id].label}
+                    </span>
                     <span className="flex items-end justify-between gap-2 text-[13px] leading-snug text-muted">
                       <span className="break-keep">{content.modes[id].cardSubtitle}</span>
                       <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1 group-hover:text-ink" />
@@ -159,16 +163,5 @@ export function CreateFlow() {
         )}
       </Screen>
     </MotionConfig>
-  );
-}
-
-/** 앞의 아이콘은 글자와 자간이 달라서 떼어 놓는다. */
-function ModeLabel({ label }: { label: string }) {
-  const [icon, ...name] = label.split(" ");
-  return (
-    <span className="flex gap-1.5 text-[15px] leading-snug font-bold">
-      <span className="shrink-0">{icon}</span>
-      <span className="tracking-[-0.03em] break-keep">{name.join(" ")}</span>
-    </span>
   );
 }
