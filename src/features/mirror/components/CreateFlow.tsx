@@ -70,7 +70,7 @@ export function CreateFlow() {
                   내가 우긴 나, 남들도 동의할까?
                 </h1>
                 <p className="mt-2 text-[15px] leading-relaxed text-muted">
-                  {QUESTION_COUNT}문항에 답하고 링크 하나만 보내면, 받은 사람이 내 착각을 검증해요. 로그인은 없어요.
+                  {QUESTION_COUNT}문항 풀고 링크만 보내면 친구들이 팩트로 알려줍니다.
                 </p>
               </div>
               <div className="grid grid-cols-2 gap-2.5">

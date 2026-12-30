@@ -133,7 +133,7 @@ function Intro() {
           <Tag color={COLOR.ink} size={32}>
             남이 본 나
           </Tag>
-          <Tag color={COLOR.ink} size={32}>{`${SITE.duration} · 로그인 없음`}</Tag>
+          <Tag color={COLOR.ink} size={32}>{`${SITE.duration}면 끝`}</Tag>
         </div>
       </div>
     </Frame>
