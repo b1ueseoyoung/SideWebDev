@@ -8,8 +8,8 @@ import { xIntent } from "@/shared/share";
 import type { InviteCard, ReportCard } from "../cardRenderer";
 import { errorMessage, setNoteHidden } from "../client";
 import { modeCopy } from "../copy";
-import { signed } from "../engine";
-import { content, defaultStampId, findStamp, pursuitLabel } from "../questions";
+import { content, defaultStampId } from "../questions";
+import { inviteText, resultText } from "../shareText";
 import type { MirrorReport, NoteView, RoomView } from "../types";
 import { CardShareModal } from "./CardShareModal";
 import { CopyButton } from "./CopyButton";
@@ -198,7 +198,7 @@ function InviteSection({ view, shareUrl }: { view: RoomView; shareUrl: string })
   };
   const card = useCardImage(input);
   const copy = modeCopy(view.mode);
-  const text = `나는 "${claim.selfText}" ${claim.score}%라고 생각하는데 ${copy.shareNudge}`;
+  const text = inviteText(view.mode, claim);
   const [main, ...rest] = copy.inviteActions.map((action, i) => {
     const tone = i === 0 ? "primary" : "secondary";
     if (action === "link") {
@@ -258,9 +258,7 @@ function StampSection({ view, report, shareUrl }: { view: RoomView; report: Mirr
   const card = useCardImage(input);
   // X·카톡은 링크 미리보기를 주소별로 오래 기억한다. 주소 끝을 바꿔 모집 카드 대신 결과 카드가 뜨게 한다.
   const resultUrl = `${shareUrl}?n=${report.responseCount}`;
-  const reality = report.topReality ? `\n${pursuitLabel(view.pursuitId)}인 줄 알았는데 현실은 "${report.topReality.label}"` : "";
-  const stamp = findStamp(stampId);
-  const text = `거울치료 결과 자아도취 ${signed(report.egoGap)}점 [${report.grade.title}]${reality}${stamp ? `\n${stamp.label}` : ""}`;
+  const text = resultText(view.pursuitId, report, stampId);
 
   return (
     <section className="mt-14">

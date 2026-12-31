@@ -13,7 +13,6 @@ export interface ModeCopy {
   inviteTitle: string;
   /** 모집 버튼. 맨 앞이 그 채널에서 가장 많이 쓸 동작이다. */
   inviteActions: readonly ShareAction[];
-  shareNudge: string;
   voteButton: string;
   voteNote: (count: number, nickname: string) => string;
   alreadyVoted: string;
@@ -23,7 +22,6 @@ export interface ModeCopy {
   /** 모집 카드와 미리보기 이미지의 버튼 모양 문구 */
   cardCta: string;
   titleTail: string;
-  doneBadge: (count: number) => string;
   /** "트친 3명이" */
   crowd: (count: number) => string;
   realityPicked: (count: number, total: number) => string;
@@ -58,7 +56,6 @@ function build(mode: ModeId): ModeCopy {
       answered: (count) => (count === 1 ? `${withSubject(noun)} 답했어요.` : `${count}명이 답했어요.`),
       inviteTitle: `${noun}에게 보내기`,
       inviteActions,
-      shareNudge: "동의해? 1:1이니까 직구로 답해줘",
       voteButton: `${SITE.duration} 거울치료 해주기`,
       voteNote: () => rule,
       alreadyVoted: "이미 이 커플 거울치료에 참여했어요!",
@@ -67,7 +64,6 @@ function build(mode: ModeId): ModeCopy {
       testimonySubmit: "직구로 거울 비춰주기",
       cardCta: `${SITE.duration} 1:1 거울치료`,
       titleTail: tagline,
-      doneBadge: (count) => (count === 1 ? `${noun} 증언 완료` : `${count}명 증언 완료`),
       crowd: (count) => (count === 1 ? withSubject(noun) : crowd(count)),
       realityPicked: (count, total) => (total === 1 ? `${withSubject(noun)} 고름` : picked(count, total)),
       otherLabel: noun,
@@ -82,7 +78,6 @@ function build(mode: ModeId): ModeCopy {
     answered: (count) => `${count}명이 증언했어요.`,
     inviteTitle: "이 카드로 시비 걸기",
     inviteActions,
-    shareNudge: "동의함? 익명이라 솔직해도 됨",
     voteButton: `${SITE.duration} ${tagline} 해주기`,
     voteNote: (count, nickname) => `${count > 0 ? `벌써 ${count}명이 비춰주고 갔어요. ` : ""}누가 답했는지는 ${nickname}님도 몰라요.`,
     alreadyVoted: "이미 이 친구 거울치료에 참여했어요!",
@@ -91,7 +86,6 @@ function build(mode: ModeId): ModeCopy {
     testimonySubmit: "익명으로 거울 비춰주기",
     cardCta: `${SITE.duration} ${tagline}`,
     titleTail: `${SITE.duration} ${tagline}`,
-    doneBadge: (count) => `${count}명 증언 완료`,
     crowd,
     realityPicked: picked,
     otherLabel: `${noun} 평균`,

@@ -192,7 +192,7 @@ describe("모드별 봉인 해제", () => {
 
     const after = await metadata(shortCode);
     expect(after).toContain("t=result");
-    expect(after).toContain("연인 증언 완료");
+    expect(after).toContain("블루님 자아도취 +");
     expect(after).not.toContain("익명");
   });
 

@@ -28,14 +28,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const claim = topClaimedQuestion(room.mode, room.selfScores);
   const copy = modeCopy(room.mode);
 
-  let title = `${room.nickname}님은 '${claim.axisLabel} ${claim.score}%'라고 주장 중입니다 — ${copy.titleTail}`;
-  let description = `“${claim.selfText}” 동의하시나요?`;
+  let title = `${room.nickname}님 주장: ${claim.cardText}`;
+  let description = `동의하시나요? ${copy.titleTail}`;
   let image = inviteOgPath({ nickname: room.nickname, mode: room.mode, pursuitId: room.pursuitId, claimIndex: claim.index, claimScore: claim.score });
 
   if (count >= room.unlockThreshold) {
     const report = buildReport({ mode: room.mode, selfScores: room.selfScores, responses: await store.listResponses(room.id) });
     if (report) {
-      title = `${room.nickname}님의 거울치료 결과 (${copy.doneBadge(report.responseCount)}): 자아도취 ${signed(report.egoGap)}점 [${report.grade.title}]`;
+      title = `${room.nickname}님 자아도취 ${signed(report.egoGap)}점, ${report.grade.title}`;
       description = report.grade.comment;
       image = resultOgPath({
         nickname: room.nickname,

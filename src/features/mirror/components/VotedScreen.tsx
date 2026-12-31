@@ -5,6 +5,7 @@ import { Footer } from "@/shared/components/Footer";
 import { xIntent } from "@/shared/share";
 import { modeCopy } from "../copy";
 import { content } from "../questions";
+import { votedText } from "../shareText";
 import type { Reveal, RoomView } from "../types";
 import { GapBarList } from "./GapBarList";
 import { ReportBody } from "./ReportBody";
@@ -36,7 +37,7 @@ export function VotedScreen({ view, reveal, fresh, shareUrl }: { view: RoomView;
           나도 거울치료 받기
         </Link>
         {reveal && content.modes[view.mode].anonymous && (
-          <a href={xIntent(headline.replace("방금 ", ""), shareUrl)} target="_blank" rel="noreferrer" className={buttonClass("secondary")}>
+          <a href={xIntent(votedText(view.mode, view.nickname, reveal.biggestShatter), shareUrl)} target="_blank" rel="noreferrer" className={buttonClass("secondary")}>
             깨고 왔다고 X에 올리기
           </a>
         )}
