@@ -354,14 +354,14 @@
     { "id": "chic_calm", "label": "은근 시크하고 덤덤한 사람" }
   ],
   "realities": [
-    { "id": "glass_cool", "label": "겉으론 센 척하는 유리멘탈" },
-    { "id": "cute_clumsy", "label": "생각보다 허당" },
-    { "id": "all_talk", "label": "말만 많고 실행 안 함" },
-    { "id": "dawn_danger", "label": "새벽에 위험한 사람" },
-    { "id": "funny_weird", "label": "이미 정상은 아닌데 웃김" },
-    { "id": "stubborn_way", "label": "고집 센 마이웨이" },
-    { "id": "secret_warm", "label": "근데 의외로 다정함" },
-    { "id": "real_solid", "label": "진짜 쿨하고 진국임" }
+    { "id": "glass_cool", "tone": "roast", "label": "겉으론 센 척하는 유리멘탈" },
+    { "id": "cute_clumsy", "tone": "roast", "label": "생각보다 허당" },
+    { "id": "all_talk", "tone": "roast", "label": "말만 많고 실행 안 함" },
+    { "id": "dawn_danger", "tone": "roast", "label": "새벽에 위험한 사람" },
+    { "id": "funny_weird", "tone": "roast", "label": "이미 정상은 아닌데 웃김" },
+    { "id": "stubborn_way", "tone": "roast", "label": "고집 센 마이웨이" },
+    { "id": "secret_warm", "tone": "warm", "label": "근데 의외로 다정함" },
+    { "id": "real_solid", "tone": "warm", "label": "진짜 쿨하고 진국임" }
   ],
   "testimonies": [
     { "id": "only_you_dont_know", "tone": "roast", "label": "본인만 모르는 거 같아서 눌러줌" },

@@ -17,6 +17,8 @@ export function ReportBody({ view, report, selfScores }: { view: RoomView; repor
   const copy = modeCopy(view.mode);
   const color = otherColor(report.egoGap).stroke;
 
+  /** "의외로 다정함" 처럼 좋은 말을 들었으면 추구미를 긋지 않는다 */
+  const denied = report.topReality?.tone === "roast";
   const score = signed(report.egoGap);
   // 저장용 카드와 같은 자리에 같은 금이 간다
   const crack =
@@ -35,15 +37,15 @@ export function ReportBody({ view, report, selfScores }: { view: RoomView; repor
           <span className="text-[0.22em]">점</span>
         </p>
         <h2 className="mt-3 text-[25px] leading-[1.2] font-extrabold tracking-[-0.045em] text-balance">{report.grade.title}</h2>
-        <p className="mt-2 text-[15px] leading-snug font-semibold text-pretty">{report.grade.comment}</p>
+        <p className="mt-2 text-[15px] leading-snug font-bold text-pretty">{report.grade.comment}</p>
         <p className="mt-5 flex items-baseline justify-between border-t-[3px] border-canvas pt-2.5 text-[17px] font-extrabold tracking-[-0.03em]">
           메타인지 <span className="num text-[25px] leading-none">{report.realitySync}%</span>
         </p>
       </Plate>
 
       <section>
-        <p className={`text-[19px] font-bold tracking-[-0.03em] text-[#94A3B8] ${report.topReality ? "line-through decoration-lie decoration-[3px]" : ""}`}>
-          <span className="sr-only">추구미: </span>
+        <p className={`text-[19px] font-bold tracking-[-0.03em] text-[#94A3B8] ${denied ? "line-through decoration-lie decoration-[3px]" : ""}`}>
+          <span className={denied ? "sr-only" : ""}>추구미는 </span>
           {pursuitLabel(view.pursuitId)}
         </p>
         <p className="mt-1.5 text-[clamp(30px,9.8vw,42px)] leading-[1.14] font-extrabold tracking-[-0.055em] text-balance">
@@ -70,7 +72,7 @@ export function ReportBody({ view, report, selfScores }: { view: RoomView; repor
               <li key={t.id} className="flex items-end gap-2.5">
                 <span
                   className="rounded-[20px] rounded-bl-[3px] px-[18px] py-3 text-[19px] leading-snug font-extrabold tracking-[-0.04em] text-canvas"
-                  style={{ background: color }}
+                  style={{ background: t.tone === "warm" ? "var(--color-ok)" : "var(--color-lie)" }}
                 >
                   {t.label}
                 </span>

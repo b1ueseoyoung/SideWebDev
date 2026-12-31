@@ -168,7 +168,7 @@ function Invite({ nickname, mode, claimIndex, claimScore }: InviteOg) {
 
 function Result({ nickname, mode, pursuitId, realityId, egoGap }: ResultOg) {
   const grade = gradeFor(egoGap, mode);
-  const reality = realityId ? findReality(realityId)?.label : undefined;
+  const reality = realityId ? findReality(realityId) : undefined;
   const score = signed(egoGap);
   const size = score.length > 3 ? 300 : 370;
   const height = 430;
@@ -191,13 +191,13 @@ function Result({ nickname, mode, pursuitId, realityId, egoGap }: ResultOg) {
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", color: SOFT }}>
           <div style={{ display: "flex", position: "relative" }}>
             {/* 취소선도 글자 뒤에 두어, 작게 줄어도 추구미가 읽힌다 */}
-            {reality ? <div style={{ position: "absolute", left: -10, right: -10, top: "50%", height: 7, background: COLOR.lie }} /> : null}
+            {reality?.tone === "roast" ? <div style={{ position: "absolute", left: -10, right: -10, top: "50%", height: 7, background: COLOR.lie }} /> : null}
             <span style={{ fontSize: 50, lineHeight: 1.2 }}>{pursuitLabel(pursuitId)}</span>
           </div>
           <span style={{ fontSize: SMALL }}>{content.modes[mode].cardSubtitle}</span>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-          <span style={{ fontSize: 88, lineHeight: 1.2, letterSpacing: "-0.05em" }}>{reality ?? "판독 불가"}</span>
+          <span style={{ fontSize: 88, lineHeight: 1.2, letterSpacing: "-0.05em" }}>{reality?.label ?? "판독 불가"}</span>
           <span style={{ fontSize: 36, color: SOFT }}>{SITE.name}</span>
         </div>
       </div>

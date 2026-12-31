@@ -46,6 +46,10 @@ export interface LabelItem {
   id: string;
   label: string;
 }
+/** 남이 고른 현실. 놀리는 말(roast)이면 추구미를 부정하는 것이라 취소선을 긋는다. */
+export interface Reality extends LabelItem {
+  tone: TestimonyTone;
+}
 export interface Testimony extends LabelItem {
   tone: TestimonyTone;
   /** 누가 답했는지 모를 때만 말이 되는 증언. 연인 모드에서 뺀다. */
@@ -67,7 +71,7 @@ export interface MirrorContent {
   scale: ScaleStep[];
   modes: Record<ModeId, ModeContent>;
   pursuits: LabelItem[];
-  realities: LabelItem[];
+  realities: Reality[];
   testimonies: Testimony[];
   rebuttalStamps: RebuttalStamp[];
   grades: Record<GradeId, GradeText>;
@@ -135,7 +139,7 @@ export interface MirrorReport {
   grade: Grade;
   biggestDelusion: QuestionGap | null;
   hiddenCharm: QuestionGap | null;
-  topReality: (LabelItem & { count: number; percent: number }) | null;
+  topReality: (Reality & { count: number; percent: number }) | null;
   topTestimonies: (Testimony & { count: number })[];
   notes: NoteView[];
 }

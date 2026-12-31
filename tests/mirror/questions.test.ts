@@ -113,6 +113,7 @@ describe("questions.json 검사", () => {
 
   it("너무 길거나 빈 문구를 막는다", () => {
     expect(broken((j) => (j.realities[0]!.label = "가".repeat(21)))).toThrow(/realities\[0\]\.label.*20자/);
+    expect(broken((j) => (j.realities[0]!.tone = "cold"))).toThrow(/realities\[0\]\.tone/);
     expect(broken((j) => (j.modes.couple.questions[9]!.selfText = " "))).toThrow(/modes\.couple\.questions\[9\]\.selfText/);
     expect(broken((j) => (j.modes.x.questions[0]!.cardText = "카드에 크게 찍기에는 너무 긴 주장"))).toThrow(/modes\.x\.questions\[0\]\.cardText/);
     expect(broken((j) => (j.modes.insta.cardSubtitle = ""))).toThrow(/modes\.insta\.cardSubtitle/);

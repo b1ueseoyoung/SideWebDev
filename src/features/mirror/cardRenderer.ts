@@ -357,10 +357,10 @@ function drawReportCard(ctx: Ctx, card: ReportCard) {
   const title = fit(ctx, report.grade.title, { weight: 800, max: 54, min: 34, width: INNER - 90, maxLines: 1 });
   drawTag(ctx, title.lines[0]!, M, plate - 126, { size: title.size, color: report.grade.color, height: 92 });
 
-  // 추구미는 그어 버리고, 현실을 크게
+  // 놀림받은 추구미는 그어 버리고, 현실을 크게
   const pursuit: TextStyle = { font: sans(700, 48), color: "#94A3B8" };
   applyText(ctx, pursuit);
-  if (report.topReality) {
+  if (report.topReality?.tone === "roast") {
     ctx.fillStyle = COLOR.lie;
     ctx.fillRect(M - 10, 676, ctx.measureText(pursuitLabel(card.pursuitId)).width + 20, 7);
   }

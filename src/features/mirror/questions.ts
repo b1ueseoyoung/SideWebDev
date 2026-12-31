@@ -6,6 +6,7 @@ import type {
   ModeId,
   ModeContent,
   Question,
+  Reality,
   RebuttalStamp,
   ScaleValue,
   Testimony,
@@ -58,6 +59,10 @@ function hexColor(value: unknown, path: string): string {
 function flag(value: unknown, path: string): boolean {
   if (typeof value !== "boolean") fail(path, "true 또는 false 여야 합니다");
   return value as boolean;
+}
+function tone(value: unknown, path: string): Testimony["tone"] {
+  if (value !== "roast" && value !== "warm") fail(path, "roast 또는 warm 이어야 합니다");
+  return value as Testimony["tone"];
 }
 function uniqueIds<T extends { id: string }>(items: T[], path: string): T[] {
   const seen = new Set<string>();
@@ -151,15 +156,26 @@ export function parseContent(value: unknown): MirrorContent {
   const testimonies: Testimony[] = uniqueIds(
     list(root.testimonies, "testimonies").map((item, i) => {
       const o = obj(item, `testimonies[${i}]`);
-      if (o.tone !== "roast" && o.tone !== "warm") fail(`testimonies[${i}].tone`, "roast 또는 warm 이어야 합니다");
       return {
         id: identifier(o.id, `testimonies[${i}].id`),
-        tone: o.tone as Testimony["tone"],
+        tone: tone(o.tone, `testimonies[${i}].tone`),
         label: text(o.label, `testimonies[${i}].label`, 30),
         ...(o.anonymousOnly === true && { anonymousOnly: true }),
       };
     }),
     "testimonies",
+  );
+
+  const realities: Reality[] = uniqueIds(
+    list(root.realities, "realities").map((item, i) => {
+      const o = obj(item, `realities[${i}]`);
+      return {
+        id: identifier(o.id, `realities[${i}].id`),
+        tone: tone(o.tone, `realities[${i}].tone`),
+        label: text(o.label, `realities[${i}].label`, 20),
+      };
+    }),
+    "realities",
   );
 
   const rebuttalStamps: RebuttalStamp[] = uniqueIds(
@@ -179,7 +195,7 @@ export function parseContent(value: unknown): MirrorContent {
     scale,
     modes: Object.fromEntries(MODE_IDS.map((id) => [id, parseMode(modes[id], id)])) as MirrorContent["modes"],
     pursuits: parseLabels(root.pursuits, "pursuits", 20),
-    realities: parseLabels(root.realities, "realities", 20),
+    realities,
     testimonies,
     rebuttalStamps,
     grades: Object.fromEntries(
@@ -227,8 +243,8 @@ export const defaultStampId = (egoGap: number): string | null => (egoGap >= 8 ? 
 /** 그 모드에서 고를 수 있는 증언. */
 export const testimoniesFor = (mode: ModeId) => content.testimonies.filter((t) => content.modes[mode].anonymous || !t.anonymousOnly);
 
-/** 운영 중 JSON 에서 지운 추구미를 쓰던 방도 열리게 한다. */
 /** 크게 써서 줄이 바뀔 때 "센 / 척하는" 처럼 말이 어색하게 끊기지 않게 묶는다. */
 export const unbroken = (label: string) => label.replace("센 척", "센\u00a0척");
 
+/** 운영 중 JSON 에서 지운 추구미를 쓰던 방도 열리게 한다. */
 export const pursuitLabel = (id: string) => pursuitMap.get(id)?.label ?? "비공개 추구미";
