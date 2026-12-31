@@ -1,7 +1,7 @@
 "use client";
 
 import { MotionConfig } from "framer-motion";
-import { ArrowRight, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { track } from "@/shared/analytics";
@@ -62,19 +62,14 @@ export function CreateFlow() {
       <Screen>
         {step === "intro" && (
           <>
-            <TopBar />
+            <MirrorHero />
             <main className="flex flex-1 flex-col">
-              <div className="flex flex-1 flex-col justify-center py-5">
-                <MirrorHero />
-                <h1 className="mt-8 text-[21px] leading-[1.4] font-bold tracking-[-0.03em]">
-                  내가 우긴 나, 남들도 동의할까?
-                </h1>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted">
-                  {QUESTION_COUNT}문항 풀고 링크만 보내면 친구들이 팩트로 알려줍니다.
-                </p>
-              </div>
-              <div className="grid grid-cols-2 gap-2.5">
-                <h2 className="col-span-2 text-sm font-semibold text-muted">누구에게 검증받을까?</h2>
+              <h1 className="mt-7 text-[22px] leading-[1.35] font-extrabold tracking-[-0.04em]">내가 우긴 나, 남들도 동의할까?</h1>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-muted">
+                {QUESTION_COUNT}문항 풀고 링크만 보내면 친구들이 팩트로 알려줍니다.
+              </p>
+              <div className="mt-8">
+                <h2 className="pb-3 text-[17px] font-extrabold tracking-[-0.03em]">누구에게 검증받을까?</h2>
                 {MODE_IDS.map((id) => (
                   <button
                     key={id}
@@ -83,15 +78,12 @@ export function CreateFlow() {
                       setMode(id);
                       go("profile");
                     }}
-                    className="group flex min-h-[104px] flex-col justify-between gap-2 rounded-2xl border border-line-strong bg-surface p-4 text-left transition-colors hover:bg-elevated active:bg-elevated"
+                    className="-mx-5 flex w-[calc(100%+2.5rem)] items-center gap-4 border-t border-line-strong px-5 py-3 text-left transition-colors hover:bg-elevated active:bg-elevated"
                   >
-                    <span className="flex items-center gap-2 text-[15px] leading-snug font-bold tracking-[-0.03em] break-keep">
-                      <ModeIcon mode={id} />
-                      {content.modes[id].label}
-                    </span>
-                    <span className="flex items-end justify-between gap-2 text-[13px] leading-snug text-muted">
-                      <span className="break-keep">{content.modes[id].cardSubtitle}</span>
-                      <ArrowRight className="size-4 shrink-0 transition-transform group-hover:translate-x-1 group-hover:text-ink" />
+                    <ModeIcon mode={id} />
+                    <span>
+                      <span className="block text-[21px] leading-tight font-extrabold tracking-[-0.04em]">{content.modes[id].label}</span>
+                      <span className="mt-0.5 block text-[14px] leading-snug text-muted">{content.modes[id].cardSubtitle}</span>
                     </span>
                   </button>
                 ))}

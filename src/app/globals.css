@@ -62,21 +62,16 @@
   letter-spacing: -0.04em;
 }
 
-@utility glass-line {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55) 18%, rgba(255, 255, 255, 0.55) 82%, transparent);
-}
-
-@keyframes glint {
-  from {
-    transform: translateX(-120%);
-  }
-  to {
-    transform: translateX(420%);
-  }
-}
-.glint {
-  animation: glint 3.4s cubic-bezier(0.5, 0, 0.2, 1) infinite;
+/* 색 거울판을 비스듬히 스치는 빛. 저장용 카드와 같은 모양이다 */
+@utility plate {
+  background-image: linear-gradient(
+    112deg,
+    transparent 34%,
+    rgba(255, 255, 255, 0.16) 34% 60%,
+    transparent 60% 69%,
+    rgba(255, 255, 255, 0.12) 69% 76%,
+    transparent 76%
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {

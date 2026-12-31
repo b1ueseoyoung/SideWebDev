@@ -228,4 +228,7 @@ export const defaultStampId = (egoGap: number): string | null => (egoGap >= 8 ? 
 export const testimoniesFor = (mode: ModeId) => content.testimonies.filter((t) => content.modes[mode].anonymous || !t.anonymousOnly);
 
 /** 운영 중 JSON 에서 지운 추구미를 쓰던 방도 열리게 한다. */
+/** 크게 써서 줄이 바뀔 때 "센 / 척하는" 처럼 말이 어색하게 끊기지 않게 묶는다. */
+export const unbroken = (label: string) => label.replace("센 척", "센\u00a0척");
+
 export const pursuitLabel = (id: string) => pursuitMap.get(id)?.label ?? "비공개 추구미";
