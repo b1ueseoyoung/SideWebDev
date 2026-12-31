@@ -71,7 +71,7 @@ export function Notice({ children }: { children: ReactNode }) {
 export function SectionTitle({ children, right }: { children: ReactNode; right?: ReactNode }) {
   return (
     <div className="mb-4 flex items-center justify-between gap-3">
-      <h2 className="text-[17px] font-bold">{children}</h2>
+      <h2 className="text-[23px] leading-tight font-extrabold tracking-[-0.045em]">{children}</h2>
       {right}
     </div>
   );

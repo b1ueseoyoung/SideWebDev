@@ -27,7 +27,7 @@ export function VotedScreen({ view, reveal, fresh, shareUrl }: { view: RoomView;
       {!fresh && reveal && <p className="mt-2 text-[15px] text-muted">{copy.alreadyVoted}</p>}
       {reveal && (
         <div className="mt-6">
-          <ShatterReveal nickname={view.nickname} reveal={reveal} play={fresh} />
+          <ShatterReveal mode={view.mode} nickname={view.nickname} reveal={reveal} play={fresh} />
         </div>
       )}
 
@@ -44,8 +44,8 @@ export function VotedScreen({ view, reveal, fresh, shareUrl }: { view: RoomView;
 
       {reveal && (
         <div className="mt-12">
+          <SectionTitle>{view.nickname}님 주장이랑 내 답</SectionTitle>
           <GapBarList
-            title="본인 주장 vs 내 답"
             mode={view.mode}
             self={reveal.ownerSelfScores}
             other={reveal.voterScores}
@@ -57,8 +57,8 @@ export function VotedScreen({ view, reveal, fresh, shareUrl }: { view: RoomView;
       )}
 
       {unlocked && report && selfScores ? (
-        <section className="mt-14 border-t border-line pt-10">
-          <h2 className="mb-6 text-[21px] font-extrabold tracking-[-0.03em]">
+        <section className="mt-16">
+          <h2 className="mb-5 text-[25px] leading-tight font-extrabold tracking-[-0.045em]">
             {copy.crowd(report.responseCount)} 본 {view.nickname}님
           </h2>
           <ReportBody view={view} report={report} selfScores={selfScores} />

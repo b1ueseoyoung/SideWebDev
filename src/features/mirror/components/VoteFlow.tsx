@@ -7,11 +7,11 @@ import { Footer } from "@/shared/components/Footer";
 import { errorMessage, RequestError, submitResponse } from "../client";
 import { modeCopy } from "../copy";
 import { checkNote, NOTE_MAX } from "../filter";
-import { axisPoint, radarPoints, toPath } from "../geometry";
-import { AXIS_COUNT, content, pursuitLabel, testimoniesFor } from "../questions";
+import { content, pursuitLabel, testimoniesFor } from "../questions";
 import { COLOR } from "../theme";
 import type { RoomView, ScaleValue, SubmitResponseResult } from "../types";
 import { ChoiceGrid } from "./ChoiceGrid";
+import { Plate } from "./Plate";
 import { QuestionDeck } from "./QuestionDeck";
 import { BottomBar, Button, Notice, TopBar } from "./ui";
 
@@ -157,63 +157,27 @@ export function VoteFlow({
   );
 }
 
+/** 누르고 들어온 모집 카드가 그대로 이어지는 화면. */
 function Teaser({ view, onStart }: { view: RoomView; onStart: () => void }) {
   const claim = view.topClaimedQuestion;
-  const { shortLabel, cardSubtitle } = content.modes[view.mode];
+  const { shortLabel, questions } = content.modes[view.mode];
   const copy = modeCopy(view.mode);
-  const ring = radarPoints(Array(AXIS_COUNT).fill(100), 70, 74, 56);
-  const [dotX, dotY] = axisPoint(claim.axisIndex, AXIS_COUNT, 70, 74, (56 * claim.score) / 100);
 
   return (
     <main className="flex flex-1 flex-col">
-      <TopBar right={<span className="text-sm text-muted">{shortLabel}</span>} />
-      <div className="flex flex-1 flex-col justify-center py-6">
-        <p className="mb-3 text-[15px] font-semibold text-lie">{cardSubtitle}</p>
-        <p className="text-[15px] leading-relaxed text-muted">
-          <b className="font-bold text-ink">{view.nickname}</b>님의 추구미
-          <br />
-          <span className="font-semibold text-self">{pursuitLabel(view.pursuitId)}</span>
+      <Plate color={COLOR.self} className="-mx-5 mt-[calc(env(safe-area-inset-top)*-1)] px-5 pt-[env(safe-area-inset-top)]">
+        <TopBar right={<span className="text-sm font-bold">{shortLabel}</span>} />
+        <p className="pt-7 text-[17px] font-extrabold tracking-[-0.03em]">{view.nickname}님 주장</p>
+        <h1 className="mt-2 text-[clamp(2.3rem,13vw,3.7rem)] leading-[1.1] font-extrabold tracking-[-0.055em] text-balance">{questions[claim.index]!.cardText}</h1>
+        <p className="num -mb-[0.09em] -ml-[0.04em] text-[clamp(104px,37vw,178px)] leading-[0.98] font-extrabold whitespace-nowrap">
+          {claim.score}
+          <span className="text-[0.53em]">%</span>
         </p>
-        <h1 className="mt-6 text-[clamp(21px,6.6vw,27px)] leading-[1.4] font-extrabold tracking-[-0.035em] text-pretty">“{claim.selfText}”</h1>
+      </Plate>
 
-        <div className="mt-7 flex items-end justify-between gap-4">
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-muted">본인 주장</p>
-            <p className="num mt-1 text-[clamp(64px,21.5vw,84px)] whitespace-nowrap leading-[0.95] font-extrabold text-self">
-              {claim.score}
-              <span className="text-[0.5em]">%</span>
-            </p>
-            <div className="glass-line mt-1.5" />
-            <p aria-hidden className="num reflect h-[0.43em] overflow-hidden text-[clamp(64px,21.5vw,84px)] whitespace-nowrap leading-[0.95] font-extrabold text-self">
-              <span className="block translate-y-[-0.524em]">
-                {claim.score}
-                <span className="text-[0.5em]">%</span>
-              </span>
-            </p>
-          </div>
-          <svg viewBox="0 0 140 140" className="mb-6 w-[clamp(92px,31vw,124px)] shrink-0" role="img" aria-label="나머지 점수는 답한 뒤에 열려요">
-            <path d={toPath(ring, true)} fill={COLOR.surface} stroke="#fff" strokeOpacity={0.25} strokeDasharray="4 4" />
-            {ring.map((_, i) => {
-              const [x, y] = axisPoint(i, AXIS_COUNT, 70, 74, 34);
-              return i === claim.axisIndex ? null : (
-                <text key={i} x={x} y={y + 4.5} textAnchor="middle" fontSize={13} fontWeight={700} fill={COLOR.muted}>
-                  ?
-                </text>
-              );
-            })}
-            <line x1={70} y1={74} x2={dotX} y2={dotY} stroke={COLOR.self} strokeWidth={2} />
-            <circle cx={dotX} cy={dotY} r={5} fill={COLOR.self} />
-          </svg>
-        </div>
-      </div>
-
-      <BottomBar>
-        <h2 className="mb-3 text-center text-[17px] font-bold">동의하시나요?</h2>
-        <Button onClick={onStart}>{copy.voteButton}</Button>
-      </BottomBar>
-      <p className="text-center text-[13px] text-muted">
-        {copy.voteNote(view.responseCount, view.nickname)}
-      </p>
+      <h2 className="mt-7 mb-5 text-[clamp(2.3rem,14vw,4rem)] leading-tight font-extrabold tracking-[-0.055em]">동의하시나요?</h2>
+      <Button onClick={onStart}>{copy.voteButton}</Button>
+      <p className="mt-4 text-[14px] text-muted">{copy.voteNote(view.responseCount, view.nickname)}</p>
       <Footer />
     </main>
   );

@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Eye, EyeOff, RefreshCw } from "lucide-react";
+import { ChevronDown, RefreshCw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { track } from "@/shared/analytics";
 import { Footer } from "@/shared/components/Footer";
@@ -111,16 +111,16 @@ export function ReportDashboard({
       {!unlocked && <InviteSection view={view} shareUrl={shareUrl} />}
 
       {report && selfScores && (
-        <div className="mt-12">
+        <div className={unlocked ? "mt-7" : "mt-12"}>
           {!unlocked && (
-            <div className="mb-6 flex items-center justify-between gap-4 rounded-2xl border border-warn/35 px-5 py-4">
-              <p className="text-[15px] leading-snug font-semibold">{peek ? "아직 표본이 적어요. 재미로만!" : "성적표는 봉인 중"}</p>
-              <button type="button" onClick={() => setPeek(!peek)} aria-pressed={peek} className="min-h-11 shrink-0 text-[15px] font-bold text-warn">
+            <div className="-mx-5 flex items-center justify-between gap-4 bg-warn px-5 py-3 text-canvas">
+              <p className="text-[17px] leading-snug font-extrabold tracking-[-0.03em]">{peek ? "아직 표본이 적어요. 재미로만!" : "성적표는 봉인 중"}</p>
+              <button type="button" onClick={() => setPeek(!peek)} aria-pressed={peek} className="min-h-11 shrink-0 text-[15px] font-extrabold underline decoration-2 underline-offset-[5px]">
                 {peek ? "다시 가리기" : "미리 열기"}
               </button>
             </div>
           )}
-          <div className={unlocked || peek ? "" : "pointer-events-none max-h-[520px] overflow-hidden blur-md select-none [mask-image:linear-gradient(#000_55%,transparent)]"} inert={!(unlocked || peek)}>
+          <div className={unlocked || peek ? "" : "pointer-events-none -mx-5 max-h-[520px] overflow-hidden px-5 blur-md select-none [mask-image:linear-gradient(#000_55%,transparent)]"} inert={!(unlocked || peek)}>
             <ReportBody view={view} report={report} selfScores={selfScores} />
             <Notes title={copy.notes} code={view.shortCode} notes={report.notes} ownerToken={ownerToken} onChanged={onRefresh} />
           </div>
@@ -149,18 +149,18 @@ export function ReportDashboard({
 function OwnerLinkBackup({ url }: { url: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <aside className="mt-12 rounded-2xl border border-line bg-surface">
+    <aside className="mt-14 border-y border-line-strong">
       <button
         type="button"
         aria-expanded={open}
         onClick={() => setOpen((prev) => !prev)}
-        className="flex min-h-14 w-full items-center justify-between gap-3 px-5 py-4 text-left text-[14px] font-semibold text-muted hover:text-ink"
+        className="flex min-h-14 w-full items-center justify-between gap-3 py-4 text-left text-[14px] font-semibold text-muted hover:text-ink"
       >
         <span>다른 기기에서도 내 성적표 보기 (나만 보관)</span>
         <ChevronDown className={`size-4 shrink-0 transition-transform ${open ? "rotate-180" : ""}`} />
       </button>
       {open && (
-        <div className="border-t border-line px-5 pt-4 pb-5">
+        <div className="pb-5">
           <p className="text-[14px] leading-relaxed text-ink/90">
             <b className="font-bold text-warn">이 링크를 남에게 보내면 상대방도 주인 화면을 보게 돼요.</b> 꼭 나에게만(카톡 나와의 채팅·메모장) 보관하세요!
           </p>
@@ -219,7 +219,7 @@ function InviteSection({ view, shareUrl }: { view: RoomView; shareUrl: string })
   });
 
   return (
-    <section className="mt-12">
+    <section className="mt-14">
       <SectionTitle>{view.responseCount === 0 ? copy.inviteTitle : "더 물어보기"}</SectionTitle>
       <CardPreview card={card} label="모집 카드 크게 보기" onOpen={() => setOpen(true)} />
       <div className="mt-5 grid gap-2.5">
@@ -263,7 +263,7 @@ function StampSection({ view, report, shareUrl }: { view: RoomView; report: Mirr
   const text = `거울치료 결과 자아도취 ${signed(report.egoGap)}점 [${report.grade.title}]${reality}${stamp ? `\n${stamp.label}` : ""}`;
 
   return (
-    <section className="mt-12">
+    <section className="mt-14">
       <SectionTitle>반박 도장 찍기</SectionTitle>
       <StampSelector selected={stampId} onSelect={setPicked} />
       <div className="mt-5">
@@ -309,7 +309,7 @@ function Notes({ title, code, notes, ownerToken, onChanged }: { title: string; c
   };
 
   return (
-    <section className="mt-12">
+    <section className="mt-14">
       <SectionTitle>
         {title} {notes.length}개
       </SectionTitle>
@@ -323,9 +323,8 @@ function Notes({ title, code, notes, ownerToken, onChanged }: { title: string; c
               type="button"
               disabled={busyId !== null}
               onClick={() => toggle(note)}
-              className="flex min-h-11 shrink-0 items-center gap-1.5 pl-3 text-sm font-semibold text-muted hover:text-ink disabled:opacity-50"
+              className="min-h-11 shrink-0 pl-3 text-sm font-semibold text-muted underline underline-offset-4 hover:text-ink disabled:opacity-50"
             >
-              {note.isHidden ? <Eye className="size-4" /> : <EyeOff className="size-4" />}
               {note.isHidden ? "다시 보이기" : "숨기기"}
             </button>
           </li>

@@ -1,80 +1,62 @@
 "use client";
 
 import { animate, motion, useReducedMotion } from "framer-motion";
-import { useEffect, useMemo, useState } from "react";
-import { crackLines, toPath } from "../geometry";
-import type { Reveal } from "../types";
+import { useEffect, useState } from "react";
+import { content } from "../questions";
+import { COLOR } from "../theme";
+import type { ModeId, Reveal } from "../types";
+import { Plate } from "./Plate";
 
-const W = 400;
-const H = 300;
-const HIT: [number, number] = [252, 118];
+const HIT_MS = 720;
 
-/** 방금 낸 답이 상대의 장담을 깨는 순간. 깎았으면 거울에 금이 가고, 편들었으면 그대로 빛난다. */
-export function ShatterReveal({ nickname, reveal, play }: { nickname: string; reveal: Reveal; play: boolean }) {
-  const { axisLabel, selfText, ownerScore, voterScore, diff } = reveal.biggestShatter;
+/** 방금 낸 답이 상대의 장담을 깨는 순간. 모집 카드의 파란 판이, 깎았으면 금이 가며 빨개지고 편들었으면 초록이 된다. */
+export function ShatterReveal({ mode, nickname, reveal, play }: { mode: ModeId; nickname: string; reveal: Reveal; play: boolean }) {
+  const { index, axisLabel, ownerScore, voterScore, diff } = reveal.biggestShatter;
   const reduced = useReducedMotion();
   const still = !play || reduced === true;
   const shattered = diff < 0;
-  const [shown, setShown] = useState(still ? voterScore : ownerScore);
+  const [shown, setShown] = useState(ownerScore);
+  const [struck, setStruck] = useState(false);
 
   useEffect(() => {
     if (still) return;
     const controls = animate(ownerScore, voterScore, {
-      delay: 0.75,
+      delay: HIT_MS / 1000,
       duration: 0.7,
       ease: [0.3, 0, 0.1, 1],
       onUpdate: (value) => setShown(Math.round(value)),
     });
-    const buzz = shattered ? setTimeout(() => navigator.vibrate?.([18, 30, 40]), 720) : undefined;
+    const hit = setTimeout(() => {
+      setStruck(true);
+      if (shattered) navigator.vibrate?.([18, 30, 40]);
+    }, HIT_MS);
     return () => {
       controls.stop();
-      clearTimeout(buzz);
+      clearTimeout(hit);
     };
   }, [still, ownerScore, voterScore, shattered]);
 
-  const cracks = useMemo(
-    () => (shattered ? crackLines({ seed: 7 + reveal.biggestShatter.index * 13 - diff, x: HIT[0], y: HIT[1], width: W, height: H, rays: diff <= -50 ? 13 : 8 }) : []),
-    [shattered, diff, reveal.biggestShatter.index],
-  );
-  const value = still ? voterScore : shown;
+  const landed = still || struck;
+  const plate = !landed ? COLOR.self : shattered ? COLOR.lie : COLOR.ok;
 
   return (
-    <motion.div
-      className={`relative overflow-hidden rounded-3xl border bg-surface ${shattered ? "border-lie/45" : "border-ok/45"}`}
-      animate={still || !shattered ? undefined : { x: [0, 0, -7, 6, -4, 3, 0] }}
-      transition={{ duration: 0.42, delay: 0.7 }}
-    >
-      <div className="relative z-10 px-6 pt-6 pb-6">
-        <p className="text-sm font-semibold text-muted">
-          {nickname}님의 주장 <span className="num ml-1 text-self">{ownerScore}%</span>
-        </p>
-        <p className={`num mt-3 text-[88px] leading-none font-extrabold ${value === ownerScore && ownerScore !== voterScore ? "text-self" : shattered ? "text-lie" : "text-ok"}`}>
-          {value}
-          <span className="text-[44px]">%</span>
-        </p>
-        <p className="mt-5 text-[15px] leading-relaxed font-medium text-ink/90">“{selfText}”</p>
-      </div>
-      {cracks.length > 0 && (
-        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" className="absolute inset-0 size-full" aria-hidden>
-          {cracks.map((line, i) => (
-            <motion.path
-              key={i}
-              d={toPath(line.points)}
-              fill="none"
-              stroke="#fff"
-              strokeOpacity={0.16 + line.weight * 0.34}
-              strokeWidth={line.weight * 1.5}
-              initial={still ? false : { pathLength: 0 }}
-              animate={{ pathLength: 1 }}
-              transition={{ delay: 0.72 + (1 - line.weight) * 0.12, duration: 0.24, ease: "easeOut" }}
-            />
-          ))}
-        </svg>
-      )}
+    <div className="-mx-5 overflow-x-clip">
+      <motion.div animate={still || !shattered ? undefined : { x: [0, 0, -7, 6, -4, 3, 0] }} transition={{ duration: 0.42, delay: HIT_MS / 1000 - 0.02 }}>
+        <Plate color={plate} crack={landed && shattered ? { seed: 7 + index * 13 - diff, force: -diff / 50 } : null} className="px-5 pt-6 pb-6">
+          <p aria-hidden className="text-[17px] font-extrabold tracking-[-0.03em]">
+            {nickname}님 주장 <span className={`num ${landed && diff !== 0 ? "line-through decoration-[3px]" : ""}`}>{ownerScore}%</span>
+          </p>
+          <p aria-hidden className="num mt-1 -ml-[0.04em] text-[clamp(108px,36vw,164px)] leading-[0.98] font-extrabold whitespace-nowrap">
+            {still ? voterScore : shown}
+            <span className="text-[0.5em]">%</span>
+          </p>
+          <p className="mt-3 text-[25px] leading-[1.2] font-extrabold tracking-[-0.045em] text-balance">{content.modes[mode].questions[index]!.cardText}</p>
+        </Plate>
+      </motion.div>
       <span className="sr-only">
         {axisLabel}: 본인 {ownerScore}%, 나는 {voterScore}%
       </span>
-    </motion.div>
+    </div>
   );
 }
 

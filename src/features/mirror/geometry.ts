@@ -24,54 +24,6 @@ function seededRandom(seed: number) {
   };
 }
 
-export interface CrackLine {
-  points: Point[];
-  /** 1 이면 굵은 금, 작을수록 잔금 */
-  weight: number;
-}
-
-/** (x, y) 를 맞은 거울의 금. seed 가 같으면 늘 같은 모양이 나온다. */
-export function crackLines(options: { seed: number; x: number; y: number; width: number; height: number; rays?: number }): CrackLine[] {
-  const { seed, x, y, width, height, rays = 11 } = options;
-  const random = seededRandom(seed);
-  const unit = Math.min(width, height);
-  const lines: CrackLine[] = [];
-  const spokes: Point[][] = [];
-
-  for (let i = 0; i < rays; i += 1) {
-    let angle = ((i + (random() - 0.5) * 0.7) * 2 * Math.PI) / rays;
-    const points: Point[] = [[x, y]];
-    let [px, py] = [x, y];
-    const reach = unit * (0.45 + random() * 1.1);
-    let travelled = 0;
-    while (travelled < reach && px >= 0 && px <= width && py >= 0 && py <= height) {
-      const step = unit * (0.05 + random() * 0.11);
-      angle += (random() - 0.5) * 0.42;
-      px += Math.cos(angle) * step;
-      py += Math.sin(angle) * step;
-      travelled += step;
-      points.push([px, py]);
-      if (random() < 0.24) {
-        const side = angle + (random() < 0.5 ? -1 : 1) * (0.5 + random() * 0.5);
-        const length = unit * (0.06 + random() * 0.14);
-        lines.push({ points: [[px, py], [px + Math.cos(side) * length, py + Math.sin(side) * length]], weight: 0.35 });
-      }
-    }
-    spokes.push(points);
-    lines.push({ points, weight: 0.6 + random() * 0.4 });
-  }
-
-  // 살 사이를 잇는 거미줄 모양 잔금
-  spokes.forEach((spoke, i) => {
-    const next = spokes[(i + 1) % rays]!;
-    for (const ring of [1, 2, 3]) {
-      const [a, b] = [spoke[ring], next[ring]];
-      if (a && b && random() < 0.72 - ring * 0.14) lines.push({ points: [a, b], weight: 0.45 });
-    }
-  });
-  return lines;
-}
-
 export interface Shard {
   points: Point[];
   /** 조각마다 다른 0~1 값. 빛을 받는 정도에 쓴다. */
