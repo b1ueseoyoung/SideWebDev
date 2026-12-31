@@ -69,8 +69,8 @@ export function QuestionDeck({
         {questions.map((q, i) => (
           <span key={q.id} className="h-[3px] flex-1 overflow-hidden rounded-full bg-elevated">
             <span
-              className={`block h-full origin-left rounded-full transition-transform duration-300 ${self ? "bg-self" : "bg-lie"} ${
-                i < index || (i === index && picked !== null) ? "scale-x-100" : "scale-x-0"
+              className={`block h-full origin-left rounded-full transition-[transform,opacity] duration-300 ${self ? "bg-self" : "bg-lie"} ${
+                i > index ? "scale-x-0" : i === index && picked === null ? "opacity-40" : ""
               }`}
             />
           </span>

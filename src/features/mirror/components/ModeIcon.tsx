@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { ModeId } from "../types";
 
-const LOGOS: Record<Exclude<ModeId, "couple">, ReactNode> = {
+const LOGOS: Record<ModeId, ReactNode> = {
   x: (
     <path
       fill="currentColor"
@@ -24,17 +24,11 @@ const LOGOS: Record<Exclude<ModeId, "couple">, ReactNode> = {
       d="M12 18.75c-.591 0-1.17-.041-1.732-.12-.562.396-3.813 2.679-4.12 2.722 0 0-.125.049-.232-.014s-.088-.229-.088-.229c.032-.22.843-3.018.992-3.533-2.745-1.36-4.57-3.769-4.57-6.513 0-4.246 4.365-7.688 9.75-7.688s9.75 3.442 9.75 7.688c0 4.245-4.365 7.687-9.75 7.687z"
     />
   ),
+  couple: <path fill="currentColor" d="M12 21.2C5.6 16.3 2.2 12.9 2.2 8.7A5.2 5.2 0 0 1 12 6.2a5.2 5.2 0 0 1 9.8 2.5c0 4.2-3.4 7.6-9.8 12.5z" />,
 };
 
-/** 모드 앞에 붙는 한 가지 색 로고. 앱이 없는 연인 모드는 1:1 이라고 쓴다. 이름이 바로 옆에 있어 화면 낭독기는 건너뛴다. */
+/** 모드 앞에 붙는 한 가지 색 로고. 이름이 바로 옆에 있어 화면 낭독기는 건너뛴다. */
 export function ModeIcon({ mode }: { mode: ModeId }) {
-  if (mode === "couple") {
-    return (
-      <span aria-hidden className="num w-7 shrink-0 text-center text-[20px] leading-none font-extrabold whitespace-nowrap">
-        1:1
-      </span>
-    );
-  }
   return (
     <svg viewBox="0 0 24 24" aria-hidden className="size-7 shrink-0">
       {LOGOS[mode]}

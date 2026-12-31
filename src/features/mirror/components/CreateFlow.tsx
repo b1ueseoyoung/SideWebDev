@@ -1,7 +1,7 @@
 "use client";
 
 import { MotionConfig } from "framer-motion";
-import { Loader2 } from "lucide-react";
+import { ChevronRight, Loader2 } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { track } from "@/shared/analytics";
@@ -78,13 +78,14 @@ export function CreateFlow() {
                       setMode(id);
                       go("profile");
                     }}
-                    className="-mx-5 flex w-[calc(100%+2.5rem)] items-center gap-4 border-t border-line-strong px-5 py-3 text-left transition-colors hover:bg-elevated active:bg-elevated"
+                    className="-mx-5 flex w-[calc(100%+2.5rem)] items-center gap-4 border-t border-line-strong px-5 py-3 text-left last:border-b transition-colors hover:bg-elevated active:bg-elevated"
                   >
                     <ModeIcon mode={id} />
                     <span>
                       <span className="block text-[21px] leading-tight font-extrabold tracking-[-0.04em]">{content.modes[id].label}</span>
                       <span className="mt-0.5 block text-[14px] leading-snug text-muted">{content.modes[id].cardSubtitle}</span>
                     </span>
+                    <ChevronRight aria-hidden className="ml-auto size-5 shrink-0 text-muted" />
                   </button>
                 ))}
               </div>

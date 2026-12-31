@@ -48,12 +48,15 @@ export function DualRadarChart({
       </figcaption>
       <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={summary} className="w-full">
         <path d={toPath(radarPoints(Array(n).fill(100), CX, CY, R), true)} fill={COLOR.elevated} />
-        {/* 넓은 쪽을 먼저 깔고 좁은 쪽을 얹는다. 삐져나온 곳에서 가려진 변은 선으로 되살린다. */}
+        {/* 넓은 쪽을 먼저 깔고 좁은 쪽을 얹는다. 얹은 면은 바탕색 테두리로 떼어 놓고, 가려진 변은 선으로 되살린다. */}
         {layers.map(({ scores, fill }, i) => (
           <motion.path
             key={fill}
             d={toPath(radarPoints(scores, CX, CY, R), true)}
             fill={fill}
+            stroke={i === 1 ? COLOR.canvas : undefined}
+            strokeWidth={4}
+            strokeLinejoin="round"
             initial={{ opacity: 0, scale: 0.2 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true, amount: 0.4 }}

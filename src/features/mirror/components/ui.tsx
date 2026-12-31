@@ -41,6 +41,8 @@ export function TopBar({ onBack, right }: { onBack?: () => void; right?: ReactNo
 const TONES = {
   primary: "bg-ink text-canvas hover:bg-white disabled:bg-elevated disabled:text-muted",
   secondary: "border border-line-strong bg-surface text-ink hover:bg-elevated disabled:text-muted",
+  /** 되돌리기 어려운 동작 */
+  danger: "border border-line-strong bg-surface text-lie hover:bg-elevated",
   quiet: "text-muted hover:text-ink",
 } as const;
 

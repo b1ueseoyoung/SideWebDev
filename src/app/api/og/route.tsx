@@ -129,10 +129,8 @@ function Intro() {
       <div style={{ ...half, ...plate(COLOR.lie), marginTop: 10 }}>
         <Cracks height={310} x={1020} y={40} seed={23} force={0.6} />
         <span style={{ fontSize: 112, letterSpacing: "-0.05em" }}>{content.realities[0]!.label}</span>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 36, marginTop: 10 }}>
-          <Tag color={COLOR.ink} size={32}>
-            남이 본 나
-          </Tag>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 36, marginTop: 10 }}>
+          <span>남이 본 나</span>
           <Tag color={COLOR.ink} size={32}>{`${SITE.duration}면 끝`}</Tag>
         </div>
       </div>

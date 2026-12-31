@@ -113,7 +113,7 @@ export function ReportDashboard({
       {report && selfScores && (
         <div className={unlocked ? "mt-7" : "mt-12"}>
           {!unlocked && (
-            <div className="-mx-5 flex items-center justify-between gap-4 bg-warn px-5 py-3 text-canvas">
+            <div className="-mx-5 mb-2 flex items-center justify-between gap-4 bg-warn px-5 py-3 text-canvas">
               <p className="text-[17px] leading-snug font-extrabold tracking-[-0.03em]">{peek ? "아직 표본이 적어요. 재미로만!" : "성적표는 봉인 중"}</p>
               <button type="button" onClick={() => setPeek(!peek)} aria-pressed={peek} className="min-h-11 shrink-0 text-[15px] font-extrabold underline decoration-2 underline-offset-[5px]">
                 {peek ? "다시 가리기" : "미리 열기"}

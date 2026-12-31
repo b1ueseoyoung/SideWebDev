@@ -28,12 +28,14 @@ export function LeaveOwnerDialog({ ownerUrl, onClose, onConfirm }: { ownerUrl: s
         <p id="leave-owner-body" className="mt-2.5 text-[15px] leading-relaxed text-ink/90">
           이 기기에서는 주인 화면이 사라져요. <b className="font-bold text-warn">내가 만든 거울이면 관리 링크부터 복사해두세요.</b> 링크가 없으면 성적표를 다시 볼 수 없어요.
         </p>
-        <CopyButton className="mt-5" text={ownerUrl} label="관리 링크 복사" />
+        <CopyButton className="mt-5" tone="primary" text={ownerUrl} label="관리 링크 복사" />
         <div className="mt-2.5 grid gap-2.5">
-          <Button tone="secondary" onClick={onConfirm}>
+          <Button tone="danger" onClick={onConfirm}>
             방문자로 답하기
           </Button>
-          <Button onClick={onClose}>취소</Button>
+          <Button tone="quiet" onClick={onClose}>
+            취소
+          </Button>
         </div>
       </div>
     </dialog>

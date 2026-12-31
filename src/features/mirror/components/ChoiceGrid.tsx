@@ -30,7 +30,7 @@ export function ChoiceGrid({
         const active = selected.includes(item.id);
         const shape =
           variant === "card"
-            ? "min-h-[76px] rounded-2xl px-4 py-3.5 text-[15px] leading-snug font-semibold"
+            ? "min-h-[76px] rounded-2xl px-4 py-3.5 text-[15px] leading-snug font-semibold text-balance"
             : "min-h-11 rounded-[20px] rounded-bl-[5px] px-4 py-2.5 text-[15px] leading-snug font-medium";
         return (
           <button
