@@ -11,6 +11,7 @@ import { content, pursuitLabel, testimoniesFor } from "../questions";
 import { COLOR } from "../theme";
 import type { RoomView, ScaleValue, SubmitResponseResult } from "../types";
 import { ChoiceGrid } from "./ChoiceGrid";
+import { ClaimBars } from "./ClaimBars";
 import { Plate } from "./Plate";
 import { QuestionDeck } from "./QuestionDeck";
 import { BottomBar, Button, Notice, TopBar } from "./ui";
@@ -160,19 +161,23 @@ export function VoteFlow({
 /** 누르고 들어온 모집 카드가 그대로 이어지는 화면. */
 function Teaser({ view, onStart }: { view: RoomView; onStart: () => void }) {
   const claim = view.topClaimedQuestion;
-  const { shortLabel, questions } = content.modes[view.mode];
+  const { shortLabel, questions, voterNoun } = content.modes[view.mode];
   const copy = modeCopy(view.mode);
 
   return (
     <main className="flex flex-1 flex-col">
-      <Plate color={COLOR.self} className="-mx-5 mt-[calc(env(safe-area-inset-top)*-1)] px-5 pt-[env(safe-area-inset-top)]">
+      <Plate color={COLOR.self} className="-mx-5 mt-[calc(env(safe-area-inset-top)*-1)] px-5 pt-[env(safe-area-inset-top)] pb-7">
         <TopBar right={<span className="text-sm font-bold">{shortLabel}</span>} />
         <p className="pt-7 text-[17px] font-extrabold tracking-[-0.03em]">{view.nickname}님 주장</p>
         <h1 className="mt-2 text-[clamp(2.3rem,13vw,3.7rem)] leading-[1.1] font-extrabold tracking-[-0.055em] text-balance">{questions[claim.index]!.cardText}</h1>
-        <p className="num -mb-[0.09em] -ml-[0.04em] text-[clamp(104px,37vw,178px)] leading-[0.98] font-extrabold whitespace-nowrap">
-          {claim.score}
-          <span className="text-[0.53em]">%</span>
-        </p>
+        <div className="mt-7">
+          <ClaimBars
+            rows={[
+              { label: "본인 점수", score: claim.score },
+              { label: `${voterNoun} 점수`, score: null },
+            ]}
+          />
+        </div>
       </Plate>
 
       <h2 className="mt-7 mb-5 text-[clamp(2.3rem,14vw,4rem)] leading-tight font-extrabold tracking-[-0.055em]">동의하시나요?</h2>

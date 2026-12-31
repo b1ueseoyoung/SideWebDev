@@ -28,7 +28,7 @@ export function VotedScreen({ view, reveal, fresh, shareUrl }: { view: RoomView;
       {!fresh && reveal && <p className="mt-2 text-[15px] text-muted">{copy.alreadyVoted}</p>}
       {reveal && (
         <div className="mt-6">
-          <ShatterReveal mode={view.mode} nickname={view.nickname} reveal={reveal} play={fresh} />
+          <ShatterReveal mode={view.mode} reveal={reveal} play={fresh} />
         </div>
       )}
 

@@ -61,7 +61,7 @@ async function loadFonts(card: CardInput) {
     pursuitLabel(card.pursuitId),
     ...content.rebuttalStamps.map((s) => s.label),
     SITE.name,
-    "님의주장판독불가자아도취점동의하시나요?나…·0123456789+-%().:/abcdefghijklmnopqrstuvwxyz",
+    "님의주장본인점수판독불가자아도취점동의하시나요?나…·0123456789+-%().:/abcdefghijklmnopqrstuvwxyz",
   ].join("");
   await document.fonts.load(sans(800, 40), text);
   await document.fonts.ready;
@@ -197,21 +197,6 @@ function dot(ctx: Ctx, [x, y]: Point, radius: number, color: string) {
   ctx.fill();
 }
 
-/** y = lineY 를 거울 삼아 draw 가 그린 것을 아래로 비춘다. */
-function reflect(ctx: Ctx, lineY: number, depth: number, strength: number, draw: (target: Ctx) => void) {
-  const { canvas, ctx: mirror } = createCanvas(W, depth);
-  mirror.setTransform(1, 0, 0, -1, 0, lineY);
-  draw(mirror);
-  mirror.setTransform(1, 0, 0, 1, 0, 0);
-  mirror.globalCompositeOperation = "destination-in";
-  const fade = mirror.createLinearGradient(0, 0, 0, depth);
-  fade.addColorStop(0, `rgba(0,0,0,${strength})`);
-  fade.addColorStop(1, "rgba(0,0,0,0)");
-  mirror.fillStyle = fade;
-  mirror.fillRect(0, 0, W, depth);
-  ctx.drawImage(canvas, 0, lineY);
-}
-
 function fillDark(ctx: Ctx) {
   ctx.fillStyle = COLOR.canvas;
   ctx.fillRect(0, 0, W, H);
@@ -282,31 +267,19 @@ function drawInviteCard(ctx: Ctx, card: InviteCard) {
   const mode = content.modes[card.mode];
   const claim = mode.questions[card.claimIndex]!;
   const plate = 960;
-  const base = plate - 24;
+  const chart = 554;
   fillDark(ctx);
-
-  // 숫자는 100% 가 폭을 꽉 채우는 크기
-  let size = 470;
-  for (; size > 300; size -= 5) {
-    applyText(ctx, { font: sans(800, size), color: COLOR.canvas, tracking: -0.055 });
-    if (ctx.measureText(String(card.claimScore)).width + size * 0.47 <= INNER + size * 0.05) break;
-  }
-  const drawScore = (target: Ctx, color: string) => {
-    const left = M - size * 0.05;
-    const width = text(target, String(card.claimScore), left, base, { font: sans(800, size), color, tracking: -0.055 });
-    text(target, "%", left + width, base, { font: sans(800, size * 0.53), color });
-  };
 
   drawMirror(ctx, plate, COLOR.self, null);
   drawTag(ctx, `${card.nickname}님 주장`, M, 72, { size: 44, color: COLOR.self, height: 80 });
-  const bottom = base - size * 0.72 - 36;
+  const bottom = chart - 40;
   const short = fit(ctx, claim.cardText, { weight: 800, max: 190, min: 90, width: INNER, maxLines: 2, height: bottom - 184 });
   const first = bottom - short.size * (LEADING * (short.lines.length - 1) + 0.16);
   short.lines.forEach((line, i) =>
     text(ctx, line, M - 6, first + short.size * LEADING * i, { font: sans(800, short.size), color: COLOR.canvas, tracking: -0.055 }),
   );
-  drawScore(ctx, COLOR.canvas);
-  reflect(ctx, plate, 60, 0.55, (target) => drawScore(target, COLOR.self));
+  drawScoreRow(ctx, chart, "본인 점수", card.claimScore);
+  drawScoreRow(ctx, chart + 194, `${mode.voterNoun} 점수`, null);
 
   const ask = fit(ctx, "동의하시나요?", { weight: 800, max: 160, min: 90, width: INNER, maxLines: 1 });
   text(ctx, ask.lines[0]!, M - 6, 1120, { font: sans(800, ask.size), color: COLOR.ink, tracking: -0.05 });
@@ -314,6 +287,25 @@ function drawInviteCard(ctx: Ctx, card: InviteCard) {
   const cta = fit(ctx, modeCopy(card.mode).cardCta, { weight: 800, max: 48, min: 32, width: INNER - 72, maxLines: 1 });
   text(ctx, cta.lines[0]!, W / 2, 1216 + cta.size * 0.36, { font: sans(800, cta.size), color: COLOR.canvas, align: "center", tracking: -0.04 });
   drawFooter(ctx, card);
+}
+
+/** 점수를 누가 줬는지와 막대 하나. 아직 받지 못한 점수(null)는 빈 칸과 물음표로 둔다. */
+function drawScoreRow(ctx: Ctx, top: number, label: string, score: number | null) {
+  const base = top + 76;
+  text(ctx, label, M, base, { font: sans(800, 48), color: COLOR.canvas, tracking: -0.04 });
+  const number: TextStyle = { font: sans(800, 104), color: COLOR.canvas, align: "right", tracking: -0.05 };
+  const [y, height] = [top + 98, 62];
+  if (score === null) {
+    text(ctx, "?", W - M, base, number);
+    polygon(ctx, [[M + 3, y + 3], [W - M - 3, y + 3], [W - M - 3, y + height - 3], [M + 3, y + height - 3]], { stroke: COLOR.canvas, line: 6, dash: [20, 13] });
+    return;
+  }
+  const unit = text(ctx, "점", W - M, base, { font: sans(800, 46), color: COLOR.canvas, align: "right" });
+  text(ctx, String(score), W - M - unit - 6, base, number);
+  ctx.fillStyle = "rgba(11,12,16,0.15)";
+  ctx.fillRect(M, y, INNER, height);
+  ctx.fillStyle = COLOR.canvas;
+  ctx.fillRect(M, y, Math.max(6, (INNER * score) / 100), height);
 }
 
 /** 맨 아래 작은 한 줄: 어느 모드인지, 그리고 브랜드와 주소. 주소가 길면 함께 줄인다. */

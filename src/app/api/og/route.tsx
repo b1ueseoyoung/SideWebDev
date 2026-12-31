@@ -139,9 +139,8 @@ function Intro() {
 }
 
 function Invite({ nickname, mode, claimIndex, claimScore }: InviteOg) {
-  const { cardSubtitle, questions } = content.modes[mode];
+  const { cardSubtitle, questions, voterNoun } = content.modes[mode];
   const claim = questions[claimIndex]!.cardText;
-  const score = 330;
   return (
     <Frame>
       <div style={{ display: "flex", flexDirection: "column", height: 520, padding: `34px ${PAD}px 0`, position: "relative", overflow: "hidden", color: COLOR.canvas, ...plate(COLOR.self) }}>
@@ -149,18 +148,37 @@ function Invite({ nickname, mode, claimIndex, claimScore }: InviteOg) {
           <Tag color={COLOR.self} size={36}>{`${nickname}님 주장`}</Tag>
           <span style={{ fontSize: SMALL }}>{cardSubtitle}</span>
         </div>
-        <span style={{ fontSize: Math.min(124, Math.floor(1240 / claim.length)), lineHeight: 1.2, marginTop: 12, letterSpacing: "-0.055em" }}>{claim}</span>
-        <div style={{ display: "flex", alignItems: "flex-end", position: "absolute", left: PAD - 14, bottom: -score * 0.1 }}>
-          <span style={{ fontSize: score, lineHeight: 1, letterSpacing: "-0.055em" }}>{String(claimScore)}</span>
-          <span style={{ fontSize: score * 0.6, lineHeight: 1, marginBottom: score * 0.049 }}>%</span>
+        <span style={{ fontSize: Math.min(124, Math.floor(1240 / claim.length)), lineHeight: 1.2, marginTop: 14, letterSpacing: "-0.055em" }}>{claim}</span>
+        <div style={{ display: "flex", flexDirection: "column", position: "absolute", left: PAD, right: PAD, bottom: 34 }}>
+          <ScoreRow label="본인 점수" score={claimScore} />
+          <ScoreRow label={`${voterNoun} 점수`} score={null} />
         </div>
-        <span style={{ position: "absolute", right: PAD, bottom: 24, fontSize: 36 }}>{SITE.name}</span>
       </div>
       <div style={{ display: "flex", flex: 1, alignItems: "center", justifyContent: "space-between", padding: `0 ${PAD}px` }}>
         <span style={{ fontSize: 68, letterSpacing: "-0.05em" }}>동의하시나요?</span>
         <div style={{ display: "flex", padding: "14px 32px", borderRadius: 40, background: COLOR.ink, color: COLOR.canvas, fontSize: 40 }}>{modeCopy(mode).cardCta}</div>
       </div>
     </Frame>
+  );
+}
+
+/** 저장용 모집 카드와 같은 막대. 아직 받지 못한 점수(null)는 빈 칸과 물음표로 둔다. */
+function ScoreRow({ label, score }: { label: string; score: number | null }) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", height: 104 }}>
+      <span style={{ width: 200, fontSize: 44 }}>{label}</span>
+      {score === null ? (
+        <div style={{ display: "flex", flex: 1, height: 62, border: `6px dashed ${COLOR.canvas}` }} />
+      ) : (
+        <div style={{ display: "flex", flex: 1, height: 62, background: "rgba(11,12,16,0.15)" }}>
+          <div style={{ width: `${Math.max(1, score)}%`, height: 62, background: COLOR.canvas }} />
+        </div>
+      )}
+      <div style={{ display: "flex", width: 250, justifyContent: "flex-end", alignItems: "flex-end" }}>
+        <span style={{ fontSize: 100, lineHeight: 1, letterSpacing: "-0.05em" }}>{score === null ? "?" : String(score)}</span>
+        {score === null ? null : <span style={{ fontSize: 44, lineHeight: 1, marginLeft: 8, marginBottom: 12 }}>점</span>}
+      </div>
+    </div>
   );
 }
 

@@ -116,7 +116,7 @@ export function QuestionDeck({
               <span className="relative text-[16px] font-semibold">{step.label}</span>
               <span className={`num relative flex items-center gap-2 text-sm ${active ? "text-ink" : "text-muted"}`}>
                 {active && <Check className="size-4" strokeWidth={3} />}
-                {step.value}%
+                {step.value}점
               </span>
             </button>
           );

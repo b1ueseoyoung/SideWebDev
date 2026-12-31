@@ -5,12 +5,13 @@ import { useEffect, useState } from "react";
 import { content } from "../questions";
 import { COLOR } from "../theme";
 import type { ModeId, Reveal } from "../types";
+import { ClaimBars } from "./ClaimBars";
 import { Plate } from "./Plate";
 
 const HIT_MS = 720;
 
 /** 방금 낸 답이 상대의 장담을 깨는 순간. 모집 카드의 파란 판이, 깎았으면 금이 가며 빨개지고 편들었으면 초록이 된다. */
-export function ShatterReveal({ mode, nickname, reveal, play }: { mode: ModeId; nickname: string; reveal: Reveal; play: boolean }) {
+export function ShatterReveal({ mode, reveal, play }: { mode: ModeId; reveal: Reveal; play: boolean }) {
   const { index, axisLabel, ownerScore, voterScore, diff } = reveal.biggestShatter;
   const reduced = useReducedMotion();
   const still = !play || reduced === true;
@@ -43,18 +44,19 @@ export function ShatterReveal({ mode, nickname, reveal, play }: { mode: ModeId; 
     <div className="-mx-5 overflow-x-clip">
       <motion.div animate={still || !shattered ? undefined : { x: [0, 0, -7, 6, -4, 3, 0] }} transition={{ duration: 0.42, delay: HIT_MS / 1000 - 0.02 }}>
         <Plate color={plate} crack={landed && shattered ? { seed: 7 + index * 13 - diff, force: -diff / 50 } : null} className="px-5 pt-6 pb-6">
-          <p aria-hidden className="text-[17px] font-extrabold tracking-[-0.03em]">
-            {nickname}님 주장 <span className={`num ${landed && diff !== 0 ? "line-through decoration-[3px]" : ""}`}>{ownerScore}%</span>
-          </p>
-          <p aria-hidden className="num mt-1 -ml-[0.04em] text-[clamp(108px,36vw,164px)] leading-[0.98] font-extrabold whitespace-nowrap">
-            {still ? voterScore : shown}
-            <span className="text-[0.5em]">%</span>
-          </p>
-          <p className="mt-3 text-[25px] leading-[1.2] font-extrabold tracking-[-0.045em] text-balance">{content.modes[mode].questions[index]!.cardText}</p>
+          <p className="text-[clamp(1.9rem,9.6vw,2.8rem)] leading-[1.12] font-extrabold tracking-[-0.055em] text-balance">{content.modes[mode].questions[index]!.cardText}</p>
+          <div aria-hidden className="mt-6">
+            <ClaimBars
+              rows={[
+                { label: "본인이 준 점수", score: ownerScore },
+                { label: "내가 준 점수", score: still ? voterScore : shown },
+              ]}
+            />
+          </div>
         </Plate>
       </motion.div>
       <span className="sr-only">
-        {axisLabel}: 본인 {ownerScore}%, 나는 {voterScore}%
+        {axisLabel}: 본인 {ownerScore}점, 나는 {voterScore}점
       </span>
     </div>
   );
@@ -62,5 +64,5 @@ export function ShatterReveal({ mode, nickname, reveal, play }: { mode: ModeId; 
 
 export function revealHeadline(nickname: string, reveal: Reveal): string {
   const { axisLabel, diff } = reveal.biggestShatter;
-  return diff < 0 ? `방금 ${nickname}님의 '${axisLabel}' 착각을 ${-diff}% 깼습니다!` : `의외로 ${nickname}님 편을 들어줬네요!`;
+  return diff < 0 ? `방금 ${nickname}님의 '${axisLabel}' 착각을 깼습니다!` : `의외로 ${nickname}님 편을 들어줬네요!`;
 }
