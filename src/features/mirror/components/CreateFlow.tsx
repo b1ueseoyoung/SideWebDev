@@ -64,11 +64,11 @@ export function CreateFlow() {
           <>
             <MirrorHero />
             <main className="flex flex-1 flex-col">
-              <h1 className="mt-7 text-[22px] leading-[1.35] font-extrabold tracking-[-0.04em]">내가 우긴 나, 남들도 동의할까?</h1>
-              <p className="mt-1.5 text-[15px] leading-relaxed text-muted">
+              <h1 className="mt-5 text-[22px] leading-[1.35] font-extrabold tracking-[-0.04em]">내가 우긴 나, 남들도 동의할까?</h1>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-balance text-muted">
                 {QUESTION_COUNT}문항 풀고 링크만 보내면 친구들이 팩트로 알려줍니다.
               </p>
-              <div className="mt-8">
+              <div className="mt-6">
                 <h2 className="pb-3 text-[17px] font-extrabold tracking-[-0.03em]">누구에게 검증받을까?</h2>
                 {MODE_IDS.map((id) => (
                   <button

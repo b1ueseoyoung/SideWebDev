@@ -29,7 +29,7 @@ export function MirrorHero() {
 
   return (
     <div className="-mx-5 mt-[calc(env(safe-area-inset-top)*-1)] select-none">
-      <Plate color={COLOR.self} className="px-5 pt-[env(safe-area-inset-top)]">
+      <Plate color={COLOR.self} className="px-5 pt-[env(safe-area-inset-top)] pb-1.5">
         <TopBar />
         <div aria-hidden className="pt-3">
           <p className="text-[17px] font-extrabold tracking-[-0.03em]">내가 우긴 나</p>

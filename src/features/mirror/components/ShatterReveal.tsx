@@ -49,7 +49,7 @@ export function ShatterReveal({ mode, reveal, play }: { mode: ModeId; reveal: Re
             <ClaimBars
               rows={[
                 { label: "본인이 준 점수", score: ownerScore },
-                { label: "내가 준 점수", score: still ? voterScore : shown },
+                { label: "내가 준 점수", score: !landed ? null : still ? voterScore : shown },
               ]}
             />
           </div>

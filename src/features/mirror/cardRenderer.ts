@@ -2,9 +2,9 @@
 import { SITE } from "@/shared/config";
 import { modeCopy } from "./copy";
 import { OVERRATED_FROM, signed } from "./engine";
-import { axisPoint, radarPoints, shatter, type Point } from "./geometry";
+import { shatter, type Point } from "./geometry";
 import { content, findStamp, pursuitLabel } from "./questions";
-import { COLOR, FONT, otherColor } from "./theme";
+import { COLOR, FONT } from "./theme";
 import type { ModeId, MirrorReport, RebuttalStamp } from "./types";
 
 const W = 1080;
@@ -61,7 +61,7 @@ async function loadFonts(card: CardInput) {
     pursuitLabel(card.pursuitId),
     ...content.rebuttalStamps.map((s) => s.label),
     SITE.name,
-    "님의주장본인점수판독불가자아도취점동의하시나요?나…·0123456789+-%().:/abcdefghijklmnopqrstuvwxyz",
+    "님의주장본인점수판독불가자아도취점동의하시나요?나깎임더받음똑같…·0123456789+-%().:/abcdefghijklmnopqrstuvwxyz",
   ].join("");
   await document.fonts.load(sans(800, 40), text);
   await document.fonts.ready;
@@ -188,13 +188,6 @@ function polygon(ctx: Ctx, points: readonly Point[], o: { fill?: string; stroke?
     ctx.stroke();
     ctx.restore();
   }
-}
-
-function dot(ctx: Ctx, [x, y]: Point, radius: number, color: string) {
-  ctx.beginPath();
-  ctx.arc(x, y, radius, 0, Math.PI * 2);
-  ctx.fillStyle = color;
-  ctx.fill();
 }
 
 function fillDark(ctx: Ctx) {
@@ -324,11 +317,10 @@ function drawFooter(ctx: Ctx, card: CardInput) {
 
 /* ───────── 카드 2: 성적표 ───────── */
 
-/** 점수, 등급, 추구미 → 현실, 도장만 크게 둔다. 메타인지·최대 착각·증언은 화면의 성적표에서 본다. */
+/** 점수, 등급, 추구미 → 현실, 많이 갈린 문항 3개, 도장만 크게 둔다. 전체 문항과 증언은 화면의 성적표에서 본다. */
 function drawReportCard(ctx: Ctx, card: ReportCard) {
   const { report } = card;
-  const { axes, voterNoun } = content.modes[card.mode];
-  const other = otherColor(report.egoGap);
+  const { questions, voterNoun } = content.modes[card.mode];
   const plate = Math.round(H * 0.46);
   fillDark(ctx);
 
@@ -360,62 +352,69 @@ function drawReportCard(ctx: Ctx, card: ReportCard) {
   const reality = fit(ctx, report.topReality?.label ?? "판독 불가", { weight: 800, max: 100, min: 56, width: INNER, maxLines: 1 });
   text(ctx, reality.lines[0]!, M - 3, 734 + reality.size * 0.8, { font: sans(800, reality.size), color: COLOR.ink, tracking: -0.05 });
 
+  const topRows = questions
+    .map((q, i) => {
+      const gap = report.gap[i]!;
+      const seen = report.avgOther[i]!;
+      return { cardText: q.cardText, own: seen + gap, seen, gap, index: i };
+    })
+    .sort((a, b) => Math.abs(b.gap) - Math.abs(a.gap) || b.gap - a.gap || a.index - b.index)
+    .slice(0, 3);
+
   const stamp = findStamp(card.stampId);
-  const cx = stamp ? 352 : W / 2;
-  drawLegend(ctx, cx, 884, [
-    [COLOR.self, "나"],
-    [other.stroke, voterNoun],
-  ]);
-  drawRadar(ctx, axes, report, other, cx);
+  const areaWidth = stamp ? 510 : INNER;
+  drawTopGaps(ctx, topRows, voterNoun, areaWidth);
   if (stamp) drawStamp(ctx, stamp);
   drawFooter(ctx, card);
 }
 
-/** 레이더 위에 한 줄로 놓는 범례: ● 나  ● 트친 */
-function drawLegend(ctx: Ctx, cx: number, y: number, items: readonly (readonly [color: string, label: string])[]) {
-  const style: TextStyle = { font: sans(700, 28), color: COLOR.ink };
-  applyText(ctx, style);
-  const widths = items.map(([, label]) => 28 + ctx.measureText(label).width);
-  let x = cx - (widths.reduce((sum, width) => sum + width, 0) + 30 * (items.length - 1)) / 2;
-  items.forEach(([color, label], i) => {
-    dot(ctx, [x + 9, y - 10], 9, color);
-    text(ctx, label, x + 28, y, style);
-    x += widths[i]! + 30;
-  });
+interface TopGapRow {
+  cardText: string;
+  own: number;
+  seen: number;
+  gap: number;
 }
 
-function drawRadar(ctx: Ctx, axes: string[], report: MirrorReport, other: ReturnType<typeof otherColor>, cx: number) {
-  const [cy, r] = [1100, 142];
-  for (const level of [25, 50, 75, 100]) {
-    polygon(ctx, radarPoints(Array(axes.length).fill(level), cx, cy, r), { stroke: `rgba(255,255,255,${level === 100 ? 0.32 : 0.12})`, line: 1.5 });
-  }
-  axes.forEach((_, i) => polygon(ctx, [[cx, cy], axisPoint(i, axes.length, cx, cy, r)], { stroke: "rgba(255,255,255,0.12)", line: 1.5 }));
-  for (const [scores, stroke, fill] of [
-    [report.axisSelf, COLOR.self, COLOR.selfFill],
-    [report.axisAvgOther, other.stroke, other.fill],
-  ] as const) {
-    const points = radarPoints(scores, cx, cy, r);
-    polygon(ctx, points, { fill, stroke, line: 5 });
-    points.forEach((p) => dot(ctx, p, 7, stroke));
-  }
-  axes.forEach((axis, i) => {
-    const [x, y] = axisPoint(i, axes.length, cx, cy, r + 14);
-    const align = Math.abs(x - cx) < 14 ? "center" : x > cx ? "left" : "right";
-    text(ctx, axis, x, y < cy - r ? y - 4 : y > cy + r * 0.7 ? y + 18 : y + 6, { font: sans(700, 28), color: "#B4B8C2", align });
+/** 가장 크게 갈린 문항 3개를 내 점수·남 점수 막대로 그린다. */
+function drawTopGaps(ctx: Ctx, rows: TopGapRow[], voterNoun: string, areaWidth: number) {
+  const [top, rowStep, labelW, scoreW, barH] = [868, 126, 64, 60, 22];
+  const trackX = M + labelW;
+  const trackW = areaWidth - labelW - scoreW;
+
+  rows.forEach(({ cardText, own, seen, gap }, idx) => {
+    const y = top + idx * rowStep;
+    const badgeText = gap === 0 ? "똑같음" : gap > 0 ? `${gap}점 깎임` : `${-gap}점 더 받음`;
+    const badgeColor = gap > 0 ? COLOR.lie : gap < 0 ? COLOR.ok : COLOR.muted;
+    const badgeW = text(ctx, badgeText, M + areaWidth, y + 32, { font: sans(700, 24), color: badgeColor, align: "right" });
+    const title = fit(ctx, cardText, { weight: 800, max: 32, min: 22, width: areaWidth - badgeW - 18, maxLines: 1 });
+    text(ctx, title.lines[0]!, M, y + 32, { font: sans(800, title.size), color: COLOR.ink, tracking: -0.04 });
+
+    const bars = [
+      { label: "나", score: own, fill: COLOR.self, barY: y + 48 },
+      { label: voterNoun, score: seen, fill: gap > 0 ? COLOR.lie : COLOR.ok, barY: y + 78 },
+    ];
+    for (const bar of bars) {
+      text(ctx, bar.label, M, bar.barY + 19, { font: sans(600, 22), color: COLOR.muted });
+      ctx.fillStyle = "rgba(255,255,255,0.08)";
+      ctx.fillRect(trackX, bar.barY, trackW, barH);
+      ctx.fillStyle = bar.fill;
+      ctx.fillRect(trackX, bar.barY, Math.max(4, (trackW * bar.score) / 100), barH);
+      text(ctx, String(bar.score), M + areaWidth, bar.barY + 19, { font: sans(800, 24), color: COLOR.ink, align: "right" });
+    }
   });
 }
 
 /** 우측 하단에 -6도로 기울여 찍는 반박 도장. 굵은 글자 한 줄과 테두리뿐이다. */
 function drawStamp(ctx: Ctx, stamp: RebuttalStamp) {
-  const [size, height] = [88, 148];
+  const [size, height] = [72, 132];
   const style: TextStyle = { font: sans(900, size), color: stamp.color, align: "center", tracking: -0.04 };
   applyText(ctx, style);
-  const width = ctx.measureText(stamp.label).width + 76;
+  const width = ctx.measureText(stamp.label).width + 64;
 
   ctx.save();
-  ctx.translate(W - 52 - width / 2, 1150);
+  ctx.translate(W - 56 - width / 2, 1075);
   ctx.rotate((-6 * Math.PI) / 180);
-  box(ctx, -width / 2, -height / 2, width, height, 14, { stroke: stamp.color, line: 11 });
+  box(ctx, -width / 2, -height / 2, width, height, 14, { stroke: stamp.color, line: 10 });
   text(ctx, stamp.label, 0, size * 0.36, style);
   ctx.restore();
 }

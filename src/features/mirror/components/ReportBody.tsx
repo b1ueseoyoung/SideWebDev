@@ -1,21 +1,15 @@
-"use client";
-
 import { modeCopy } from "../copy";
 import { OVERRATED_FROM, signed } from "../engine";
 import { content, pursuitLabel, unbroken } from "../questions";
-import { otherColor } from "../theme";
-import type { MirrorReport, ModeId, QuestionGap, RoomView, ScaleValue } from "../types";
-import { DualRadarChart } from "./DualRadarChart";
+import type { MirrorReport, RoomView, ScaleValue } from "../types";
 import { GapBarList } from "./GapBarList";
 import { Plate } from "./Plate";
-import { ScoreBars } from "./ScoreBars";
 import { SectionTitle } from "./ui";
 
 /** 성적표 본문. 방 주인과 이미 답한 사람이 같은 것을 본다. */
 export function ReportBody({ view, report, selfScores }: { view: RoomView; report: MirrorReport; selfScores: ScaleValue[] }) {
-  const { axes, voterNoun: noun } = content.modes[view.mode];
+  const { voterNoun: noun } = content.modes[view.mode];
   const copy = modeCopy(view.mode);
-  const color = otherColor(report.egoGap).stroke;
 
   /** "의외로 다정함" 처럼 좋은 말을 들었으면 추구미를 긋지 않는다 */
   const denied = report.topReality?.tone === "roast";
@@ -55,13 +49,9 @@ export function ReportBody({ view, report, selfScores }: { view: RoomView; repor
         {report.topReality && <p className="mt-2.5 text-[15px] text-muted">{copy.realityPicked(report.topReality.count, report.responseCount)}</p>}
       </section>
 
-      {report.biggestDelusion && <Verdict title="최대 착각" gap={report.biggestDelusion} mode={view.mode} noun={noun} color={color} />}
-      {report.hiddenCharm && <Verdict title="나만 몰랐던 장점" gap={report.hiddenCharm} mode={view.mode} noun={noun} color="var(--color-ok)" />}
-
       <section>
-        <SectionTitle>어디서 갈렸을까</SectionTitle>
-        <DualRadarChart axes={axes} self={report.axisSelf} other={report.axisAvgOther} egoGap={report.egoGap} otherLabel={copy.otherLabel} />
-        <GapBarList mode={view.mode} self={selfScores} other={report.avgOther} egoGap={report.egoGap} selfLabel="나" otherLabel={noun} />
+        <SectionTitle>문항별 점수 차이</SectionTitle>
+        <GapBarList mode={view.mode} self={selfScores} other={report.avgOther} selfLabel="나" otherLabel={noun} />
       </section>
 
       {report.topTestimonies.length > 0 && (
@@ -83,16 +73,5 @@ export function ReportBody({ view, report, selfScores }: { view: RoomView; repor
         </section>
       )}
     </div>
-  );
-}
-
-/** 가장 크게 갈린 문항 하나. 모집 카드에 쓰는 짧은 문장으로 크게 보여 준다. */
-function Verdict({ title, gap, mode, noun, color }: { title: string; gap: QuestionGap; mode: ModeId; noun: string; color: string }) {
-  return (
-    <section>
-      <SectionTitle>{title}</SectionTitle>
-      <p className="mb-4 text-[19px] leading-snug font-semibold tracking-[-0.03em]">“{content.modes[mode].questions[gap.index]!.cardText}”</p>
-      <ScoreBars big own={gap.self} seen={gap.other} color={color} selfLabel="나" otherLabel={noun} />
-    </section>
   );
 }

@@ -22,7 +22,7 @@ export function StampSelector({ selected, onSelect }: { selected: string | null;
               aria-checked={active}
               onClick={() => pick(id)}
               style={{ borderColor: color, color: active ? COLOR.canvas : color, background: active ? color : undefined, rotate: `${i % 2 === 0 ? -3 : 2}deg` }}
-              className="min-h-[60px] rounded-lg border-4 px-2 text-[23px] leading-none font-black tracking-[-0.045em] transition-colors"
+              className="min-h-[60px] rounded-lg border-4 px-2 whitespace-nowrap text-[clamp(18px,5.4vw,23px)] leading-none font-black tracking-[-0.045em] transition-colors"
             >
               {label}
             </button>

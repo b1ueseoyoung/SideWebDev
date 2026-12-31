@@ -19,7 +19,6 @@ export function VotedScreen({ view, reveal, fresh, shareUrl }: { view: RoomView;
   const remaining = view.unlockThreshold - view.responseCount;
   const { report, selfScores } = view;
   const headline = reveal ? revealHeadline(view.nickname, reveal) : copy.alreadyVoted;
-  const mean = reveal ? Math.round(reveal.diffs.reduce((sum, d) => sum - d, 0) / reveal.diffs.length) : 0;
 
   return (
     <main className="flex flex-1 flex-col">
@@ -50,7 +49,6 @@ export function VotedScreen({ view, reveal, fresh, shareUrl }: { view: RoomView;
             mode={view.mode}
             self={reveal.ownerSelfScores}
             other={reveal.voterScores}
-            egoGap={mean}
             selfLabel={view.nickname}
             otherLabel="나"
           />
